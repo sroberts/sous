@@ -83,11 +83,13 @@
   /* A phone: one row for times and servings. */
   @media (max-width: 760px) {
     .l .fig {
-      font-size: 1.875rem;
+      /* A theme's face is wider than condensed Archivo, so its figures
+         drop a size and close up to keep the row. */
+      font-size: calc(1.875rem - var(--themed) * 5);
     }
     .l > div {
       min-width: 0;
-      padding-right: var(--space-3);
+      padding-right: calc(var(--space-3) - var(--themed) * 4);
     }
   }
   .unit {

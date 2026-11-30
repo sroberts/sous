@@ -101,7 +101,7 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--red);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -113,7 +113,7 @@ h1[tabindex='-1']:focus {
 
 input,
 textarea {
-  caret-color: var(--red);
+  caret-color: var(--focus);
 }
 
 ::placeholder {
@@ -166,7 +166,7 @@ img {
 /* The steel rail tickets hang from. */
 .rail {
   height: 10px;
-  border-radius: 5px;
+  border-radius: calc(var(--radius) * 5 / 3);
   background: linear-gradient(var(--steel-hi), var(--steel) 55%, var(--steel-lo));
 }
 
@@ -178,7 +178,7 @@ img {
   min-height: 44px;
   padding: 0 var(--space-4);
   border: 2px solid var(--ink);
-  border-radius: 3px;
+  border-radius: var(--radius);
   background: var(--ticket);
   font-size: var(--ui);
   font-weight: 700;
@@ -205,15 +205,15 @@ img {
 }
 
 .btn.primary {
-  background: var(--red);
-  border-color: var(--red);
-  color: var(--ticket);
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
 }
 
 @media (hover: hover) {
   .btn.primary:hover {
-    background: var(--red-press);
-    border-color: var(--red-press);
+    background: var(--primary-press);
+    border-color: var(--primary-press);
   }
 }
 

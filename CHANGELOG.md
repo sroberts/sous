@@ -7,6 +7,20 @@ include breaking changes, and they're called out here.
 
 ## [Unreleased]
 
+### Added
+- Under Outpost, Sous follows the theme picked for the Outpost portal:
+  its colours, fonts and corners, in light and dark. Errors and a finished
+  timer show in the theme's red, never its accent; the main button is
+  the theme's ink; tickets stay lighter than the counter; and the phone's
+  status bar and an offline installed app keep the theme too. A step
+  running late takes the theme's warning colour, not its red, and every
+  corner follows the theme's. Without Outpost it looks as it always has.
+
+### Changed
+- Warnings and errors are logged on stderr, the rest on stdout, still one
+  JSON object per line, so Outpost's logs mark trouble by its stream too.
+- Paths under `/.outpost/` that reach Sous answer 404 rather than the app.
+
 ## [0.6.0] - 2026-11-25
 
 ### Added

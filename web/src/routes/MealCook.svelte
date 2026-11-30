@@ -468,7 +468,7 @@
     place-items: center;
     width: 52px;
     height: 52px;
-    border-radius: 3px;
+    border-radius: var(--radius);
     color: var(--ink);
   }
   .icon-btn:hover {
@@ -506,7 +506,7 @@
     min-height: 52px;
     padding: 0 var(--space-3);
     border: 2px solid var(--ink);
-    border-radius: 3px;
+    border-radius: var(--radius);
     background: none;
     align-self: center;
     align-items: center;
@@ -515,7 +515,7 @@
     color: var(--ink);
   }
   .late-at {
-    color: var(--red);
+    color: var(--late-ink);
   }
   .late-by {
     font-weight: 600;
@@ -667,7 +667,7 @@
     width: 40px;
     height: 10px;
     margin-left: -20px;
-    border-radius: 0 0 3px 3px;
+    border-radius: 0 0 var(--radius) var(--radius);
     background: linear-gradient(var(--steel), var(--steel-lo));
   }
   .c-head {
@@ -739,7 +739,7 @@
     min-height: 44px;
     padding: 0 var(--space-2);
     margin-left: calc(var(--space-2) * -1);
-    border-radius: 3px;
+    border-radius: var(--radius);
     font-size: var(--ui);
     font-weight: 600;
     color: var(--ink-2);
@@ -750,29 +750,30 @@
     color: var(--ink);
   }
   /* A ticket whose time is up turns solid red, like a finished timer; its
-     buttons turn to paper so Done still reads. */
+     buttons turn to paper so Done still reads. It is late, not broken, so
+     under a theme it takes the warning colour, not the alarm. */
   .card.over {
-    background: var(--red);
-    color: var(--ticket);
+    background: var(--late);
+    color: var(--on-late);
   }
   .card.over .live,
   .card.over .state,
   .card.over .meta,
   .card.over .hands,
   .card.over .open {
-    color: var(--ticket);
+    color: var(--on-late);
   }
   .card.over .perf {
-    border-top-color: var(--ticket);
+    border-top-color: var(--on-late);
   }
   .card.over .btn {
-    border-color: var(--ticket);
+    border-color: var(--on-late);
     background: transparent;
-    color: var(--ticket);
+    color: var(--on-late);
   }
   .card.over .btn.primary {
-    background: var(--ticket);
-    color: var(--red);
+    background: var(--on-late);
+    color: var(--late);
   }
   /* Its own line under the ticket: a max-width here would let it sit
      beside the ticket and squeeze it. */
@@ -839,18 +840,18 @@
     min-height: 52px;
   }
   .tick.done {
-    background: var(--red);
-    color: var(--ticket);
+    background: var(--alarm);
+    color: var(--on-alarm);
   }
   .tick.done .t-label,
   .tick.done .t-what,
   .tick.done .t-clock {
-    color: var(--ticket);
+    color: var(--on-alarm);
   }
   .tick.done .btn {
-    background: var(--ticket);
-    border-color: var(--ticket);
-    color: var(--red);
+    background: var(--on-alarm);
+    border-color: var(--on-alarm);
+    color: var(--alarm);
   }
 
   .end {

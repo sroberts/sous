@@ -1,24 +1,93 @@
 /* Sous: the pass in a working kitchen. Thermal-white tickets on a cool grey
    pass, printed in black with one red second ink. Red marks only what is
-   live, selected or actionable. */
-:root {
-  --pass: #dfe3e6; /* the counter tickets sit on */
-  --pass-deep: #d0d6da; /* hover on the pass, wells, empty photo */
-  --ticket: #fafbfc; /* thermal paper */
-  --ticket-press: #eef1f3; /* hover and pressed on a ticket */
-  --ink: #141516;
-  --ink-2: #404447; /* secondary text: 7.6:1 on pass */
-  --ink-3: #5f6367; /* tertiary text: 5.9:1 on ticket, 4.7:1 on pass */
-  --perf: #adb4ba; /* perforations and hairlines; never text or a field's edge */
-  --field: #787e84; /* a field's edge: 4.0:1 on ticket, 3.2:1 on pass */
-  --steel-hi: #d2d6d9;
-  --steel: #959ba0;
-  --steel-lo: #5d6368;
-  --red: #bb1c14; /* 6.2:1 on ticket, 5.0:1 on pass */
-  --red-press: #981610;
-  --red-wash: #fbe5e2;
+   live, selected or actionable.
 
-  --sans: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+   Under Outpost, /.outpost/theme.css (linked first, in index.html) defines
+   the operator's theme as --op-* properties, and the theme wins: each
+   colour, font and corner here takes its token by role (Outpost's service
+   spec §18, "Roles, not colours"), so Sous wears the same theme as the
+   portal. Without it each var() falls back to Sous's own value, unchanged.
+   Where Outpost has no token, a value is mixed from the ones it has: the
+   mix names an --op-* property with no fallback, so with the theme absent
+   it is invalid and the plain value after it is used. light-dark() picks
+   by the theme's color-scheme, since a theme's light and dark renditions
+   stack its surfaces in opposite orders. */
+:root {
+  --pass: var(--themed-pass, #dfe3e6); /* the counter tickets sit on */
+  --pass-deep: var(--themed-pass-deep, #d0d6da); /* hover on the pass, wells, empty photo */
+  --ticket: var(--themed-ticket, #fafbfc); /* thermal paper */
+  --ticket-press: var(--themed-ticket-press, #eef1f3); /* hover and pressed on a ticket */
+  --ink: var(--op-text, #141516);
+  --ink-2: var(--themed-ink-2, #404447); /* secondary text: 7.6:1 on pass */
+  --ink-3: var(--themed-ink-3, #5f6367); /* tertiary text: 5.9:1 on ticket, 4.7:1 on pass */
+  --perf: var(--themed-perf, #adb4ba); /* perforations and hairlines; never text or a field's edge */
+  --field: var(--themed-field, #787e84); /* a field's edge: 4.0:1 on ticket, 3.2:1 on pass */
+  --steel-hi: var(--themed-steel-hi, #d2d6d9);
+  --steel: var(--themed-steel, #959ba0);
+  --steel-lo: var(--themed-steel-lo, #5d6368);
+  --red: var(--op-accent, #bb1c14); /* 6.2:1 on ticket, 5.0:1 on pass */
+  --red-press: var(--themed-red-press, #981610);
+  --red-wash: var(--themed-red-wash, #fbe5e2); /* the text selection */
+  --on-red: var(--op-on-accent, #fafbfc); /* a label on a red fill */
+  /* The one step forward on a page. Red in Sous's own two inks; under a
+     theme it is ink, as the theme's own primary is, and red stays for marks. */
+  --primary: var(--op-text, #bb1c14);
+  --primary-press: var(--op-text-press, #981610);
+  --on-primary: var(--op-bg, #fafbfc);
+  /* The same action on an ink plate (the signed-out toast): paper on ink. */
+  --primary-on-ink: var(--op-bg, #bb1c14);
+  --primary-on-ink-press: var(--op-surface-raised, #981610);
+  --on-primary-on-ink: var(--op-text, #fafbfc);
+  --focus: var(--op-focus, #bb1c14); /* the focus ring, the caret, a field in use */
+  --danger: var(--op-danger-ink, #bb1c14); /* an error's text and a bad field's edge */
+  /* Time's up: a finished timer. */
+  --alarm: var(--op-danger-plate, #bb1c14);
+  --alarm-press: var(--themed-alarm-press, #981610);
+  --on-alarm: var(--op-on-danger, #fafbfc);
+  /* Running late: a step past its time, the time a late meal now lands.
+     Routine, not broken, so under a theme it is the theme's warning rather
+     than its danger (Outpost §18); on its own Sous prints it in red, as a
+     finished timer. The theme promises no pair for --op-warn, so the text
+     is pulled toward ink and the fill is a wash of it under ink. */
+  --late-ink: var(--themed-late-ink, #bb1c14);
+  --late: var(--themed-late, #bb1c14);
+  --on-late: var(--op-text, #fafbfc);
+  --scrim: var(--themed-scrim, rgb(20 24 28 / 0.4)); /* behind a sheet or the keys */
+  --scrim-heavy: var(--themed-scrim-heavy, rgb(20 21 22 / 0.45)); /* behind Who's cooking */
+
+  /* The derived ones, valid only while the theme is there (see above). In
+     light the paper is the theme's ground and the counter a shade under
+     it; in dark the counter is the ground and the paper a lifted surface.
+     Either way a ticket stands 1.25:1 or more off the pass. */
+  --themed-pass: light-dark(color-mix(in srgb, var(--op-text) 6.5%, var(--op-surface-raised)), var(--op-bg));
+  --themed-pass-deep: light-dark(color-mix(in srgb, var(--op-text) 13%, var(--op-surface-raised)), color-mix(in srgb, var(--op-text) 24%, var(--op-bg)));
+  --themed-ticket: light-dark(var(--op-bg), color-mix(in srgb, var(--op-text) 4%, var(--op-surface-raised)));
+  --themed-ticket-press: light-dark(var(--op-surface-raised), color-mix(in srgb, var(--op-text) 6%, var(--themed-ticket)));
+  /* Three greys, as Sous prints them, where the theme has two. */
+  --themed-ink-2: color-mix(in srgb, var(--op-text) 40%, var(--op-text-dim));
+  --themed-ink-3: color-mix(in srgb, var(--op-text) 15%, var(--op-text-dim));
+  --themed-perf: color-mix(in srgb, var(--op-text-dim) 50%, var(--op-rule)); /* 2.2:1 or more on ticket */
+  --themed-field: color-mix(in srgb, var(--op-text-dim) 60%, var(--op-field-edge)); /* 3.5:1 or more on ticket and pass */
+  /* The rail in the theme's greys, lit from above in both renditions. */
+  --themed-steel-hi: light-dark(var(--op-rule), var(--op-field-edge));
+  --themed-steel: color-mix(in srgb, var(--op-field-edge) 55%, var(--op-rule));
+  --themed-steel-lo: light-dark(var(--op-field-edge), var(--op-rule));
+  --themed-red-press: color-mix(in srgb, var(--op-accent) 80%, var(--op-text));
+  --themed-red-wash: color-mix(in srgb, var(--op-focus) 28%, var(--op-bg));
+  --themed-alarm-press: color-mix(in srgb, var(--op-danger-plate) 80%, #000);
+  --themed-late-ink: color-mix(in srgb, var(--op-warn) 60%, var(--op-text));
+  --themed-late: color-mix(in srgb, var(--op-warn) 30%, var(--themed-ticket));
+  --themed-scrim: light-dark(color-mix(in srgb, var(--op-text) 40%, transparent), rgb(0 0 0 / 0.6));
+  --themed-scrim-heavy: light-dark(color-mix(in srgb, var(--op-text) 45%, transparent), rgb(0 0 0 / 0.65));
+
+  --sans: var(--op-font-sans, 'Archivo Variable', 'Archivo', system-ui, sans-serif);
+  --mono: var(--op-font-mono, ui-monospace, 'SF Mono', Menlo, Consolas, monospace);
+  --radius: var(--op-radius, 3px); /* controls, fields, panels; tickets stay square */
+  /* 1px under a theme and 0 without, for a layout to make room for the
+     theme's face: Sous's figures are set in condensed Archivo, and a theme's
+     face is wider (monospace in some), so a figure row has to give a little. */
+  --themed: var(--themed-on, 0px);
+  --themed-on: calc(var(--op-radius) * 0 + 1px);
 
   /* One reading size does the work for recipe text. */
   --read: 1.0625rem; /* 17px */

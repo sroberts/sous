@@ -978,7 +978,7 @@
     width: 44px;
     height: 10px;
     margin-left: -22px;
-    border-radius: 0 0 3px 3px;
+    border-radius: 0 0 var(--radius) var(--radius);
     background: linear-gradient(var(--steel), var(--steel-lo));
   }
   .top {
@@ -1603,8 +1603,10 @@
     background: var(--ticket);
     color: var(--ink);
   }
+  /* The fallback is the token's own value, for a browser whose ::backdrop
+     doesn't inherit custom properties. */
   .keys::backdrop {
-    background: rgb(20 24 28 / 0.4);
+    background: var(--scrim, rgb(20 24 28 / 0.4));
   }
   .keys h2 {
     padding-bottom: var(--space-2);
@@ -1629,7 +1631,7 @@
     min-width: 1.75rem;
     padding: 1px var(--space-1);
     border: 1.5px solid var(--ink-3);
-    border-radius: 3px;
+    border-radius: min(var(--radius), 4px); /* a keycap, even where the theme rounds */
     font-family: inherit;
     font-size: 0.875rem;
     font-weight: 700;
@@ -1663,7 +1665,7 @@
   .handle span {
     width: 40px;
     height: 4px;
-    border-radius: 2px;
+    border-radius: calc(var(--radius) * 2 / 3);
     background: var(--perf);
   }
   .handle:hover span {
@@ -1735,7 +1737,7 @@
     border-top: 1px solid var(--perf);
   }
   .ing-sheet::backdrop {
-    background: rgb(20 24 28 / 0.4);
+    background: var(--scrim, rgb(20 24 28 / 0.4));
   }
   .ing-sheet[open] {
     animation: rise 200ms var(--ease-out);

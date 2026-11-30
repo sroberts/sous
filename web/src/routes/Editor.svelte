@@ -803,12 +803,14 @@
     field-sizing: content;
     outline: none;
   }
-  .title:focus,
+  .title:focus {
+    border-bottom-color: var(--focus);
+  }
   .title[aria-invalid='true'] {
-    border-bottom-color: var(--red);
+    border-bottom-color: var(--danger);
   }
   .field-error {
-    color: var(--red);
+    color: var(--danger);
     font-size: 0.875rem;
     font-weight: 600;
     margin-top: var(--space-2);
@@ -841,7 +843,7 @@
   .field input:focus,
   .field textarea:focus,
   .times input:focus {
-    border-bottom-color: var(--red);
+    border-bottom-color: var(--focus);
   }
 
   section {
@@ -922,7 +924,7 @@
     width: 36px;
     height: 36px;
     border: 0;
-    border-radius: 3px;
+    border-radius: var(--radius);
     background: none;
     color: var(--ink-3);
     opacity: 0;
@@ -1008,14 +1010,14 @@
   }
   .tf input[type='number']:focus {
     outline: none;
-    border-bottom-color: var(--red);
+    border-bottom-color: var(--focus);
   }
   .tf select {
     min-height: 40px;
     font-size: max(16px, var(--ui));
     background: var(--ticket);
     border: 2px solid var(--ink);
-    border-radius: 3px;
+    border-radius: var(--radius);
   }
   .tf.check {
     display: flex;
@@ -1133,7 +1135,7 @@
     gap: var(--space-4);
   }
   .times input[aria-invalid='true'] {
-    border-bottom-color: var(--red);
+    border-bottom-color: var(--danger);
   }
   .times-hint {
     grid-column: 1 / -1;
@@ -1164,7 +1166,7 @@
     align-items: center;
     padding-left: var(--space-3);
     border: 2px solid var(--ink);
-    border-radius: 3px;
+    border-radius: var(--radius);
     font-size: 0.875rem;
     font-weight: 700;
   }

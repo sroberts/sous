@@ -592,7 +592,7 @@
     width: 36px;
     height: 9px;
     margin-left: -18px;
-    border-radius: 0 0 3px 3px;
+    border-radius: 0 0 var(--radius) var(--radius);
     background: linear-gradient(var(--steel), var(--steel-lo));
   }
   .hang-head {
@@ -676,11 +676,11 @@
     padding: 0 var(--space-2) 0 var(--space-3);
     background: var(--ticket);
     border: 2px solid var(--field);
-    border-radius: 3px;
+    border-radius: var(--radius);
     align-self: center;
   }
   .using:focus-within {
-    border-color: var(--red);
+    border-color: var(--focus);
   }
   .using > label {
     color: var(--ink-3);
@@ -691,7 +691,7 @@
     gap: 2px;
     padding-left: var(--space-2);
     border: 2px solid var(--ink);
-    border-radius: 3px;
+    border-radius: var(--radius);
     font-size: 0.875rem;
     font-weight: 700;
   }
@@ -761,7 +761,7 @@
      drawn on the list item that holds it. */
   .grid > li:has(> .card:focus-visible),
   .hung > li:has(> .hang:focus-visible) {
-    outline: 2px solid var(--red);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
   .card:focus-visible,
@@ -826,7 +826,7 @@
     font-size: 0.875rem;
     padding: 2px 4px;
     border: 1.5px solid var(--ink-3);
-    border-radius: 2px;
+    border-radius: calc(var(--radius) * 2 / 3);
     color: var(--ink-2);
   }
   .match.all {
@@ -881,7 +881,7 @@
       flex: none;
       margin: 0;
       padding: 6px 12px;
-      border-radius: 3px;
+      border-radius: var(--radius);
       background: var(--ticket);
       gap: var(--space-2);
     }

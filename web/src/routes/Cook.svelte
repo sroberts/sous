@@ -418,7 +418,7 @@
     width: 56px;
     height: 56px;
     border: 0;
-    border-radius: 3px;
+    border-radius: var(--radius);
     background: none;
   }
   .icon-btn:hover {
@@ -527,7 +527,7 @@
     width: 26px;
     height: 26px;
     border: 2px solid var(--ink);
-    border-radius: 3px;
+    border-radius: min(var(--radius), 4px); /* round, it would read as a radio */
     margin-top: -1px;
   }
   .amt {
@@ -574,7 +574,7 @@
     width: 40px;
     height: 10px;
     margin-left: -20px;
-    border-radius: 0 0 3px 3px;
+    border-radius: 0 0 var(--radius) var(--radius);
     background: linear-gradient(var(--steel), var(--steel-lo));
   }
   /* Timers are a lane of the same hanging row, clipped to the rail. While
@@ -633,16 +633,16 @@
     color: var(--ink-3);
   }
   .tick.done {
-    background: var(--red);
-    color: var(--ticket);
+    background: var(--alarm);
+    color: var(--on-alarm);
     animation: ring 1.2s var(--ease-out) 3;
   }
   .tick.done .t-label,
   .tick.done .t-clock {
-    color: var(--ticket);
+    color: var(--on-alarm);
   }
   .tick.done .icon-btn:hover {
-    background: var(--red-press);
+    background: var(--alarm-press);
   }
   @keyframes ring {
     0%, 30%, 100% {

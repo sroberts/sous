@@ -653,8 +653,10 @@
     background: var(--ticket);
     color: var(--ink);
   }
+  /* The fallback is the token's own value, for a browser whose ::backdrop
+     doesn't inherit custom properties. */
   .keys::backdrop {
-    background: rgb(20 24 28 / 0.4);
+    background: var(--scrim, rgb(20 24 28 / 0.4));
   }
   .keys h2 {
     padding-bottom: var(--space-2);
@@ -679,7 +681,7 @@
     min-width: 1.75rem;
     padding: 1px var(--space-1);
     border: 1.5px solid var(--ink-3);
-    border-radius: 3px;
+    border-radius: min(var(--radius), 4px); /* a keycap, even where the theme rounds */
     font-family: inherit;
     font-size: 0.875rem;
     font-weight: 700;
@@ -772,7 +774,7 @@
   }
   .problem {
     font-weight: 700;
-    color: var(--red);
+    color: var(--danger);
   }
 
   .cols {
@@ -833,7 +835,7 @@
     height: 44px;
     padding: 0;
     border: 0;
-    border-radius: 3px;
+    border-radius: var(--radius);
     background: none;
     color: var(--ink-3);
   }
@@ -909,7 +911,7 @@
     font-weight: 600;
     background: var(--ticket);
     border: 2px solid var(--ink);
-    border-radius: 3px;
+    border-radius: var(--radius);
     padding: 0 var(--space-2);
   }
   .it-note {
@@ -935,7 +937,7 @@
     color: var(--ink-3);
   }
   .add:focus-within {
-    border-bottom-color: var(--red);
+    border-bottom-color: var(--focus);
   }
   .add input,
   .field input {
@@ -960,7 +962,7 @@
     text-align: left;
     padding: 0 var(--space-2);
     border: 0;
-    border-radius: 3px;
+    border-radius: var(--radius);
     background: none;
     font-weight: 600;
   }
@@ -987,7 +989,7 @@
     border-bottom: 1.5px solid var(--field);
   }
   .field input:focus {
-    border-bottom-color: var(--red);
+    border-bottom-color: var(--focus);
   }
   .pair {
     display: grid;
@@ -1038,7 +1040,7 @@
     min-height: 44px;
     padding: var(--space-2) var(--space-1);
     border: 0;
-    border-radius: 3px;
+    border-radius: var(--radius);
     background: none;
     text-align: left;
     font-size: var(--ui);
@@ -1144,7 +1146,7 @@
     box-shadow: none;
   }
   .bar:focus-visible {
-    outline: 2px solid var(--red);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
     z-index: 1;
   }
@@ -1327,7 +1329,7 @@
     min-height: 44px;
     padding: 0 var(--space-2);
     border: 0;
-    border-radius: 3px;
+    border-radius: var(--radius);
     background: none;
     font-size: 0.875rem;
     font-weight: 700;

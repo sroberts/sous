@@ -121,12 +121,12 @@
   }
   .signed-out .btn {
     flex: none;
-    background: var(--red);
-    border-color: var(--red);
-    color: var(--ticket);
+    background: var(--primary-on-ink);
+    border-color: var(--primary-on-ink);
+    color: var(--on-primary-on-ink);
   }
   .signed-out .btn:hover {
-    background: var(--red-press);
+    background: var(--primary-on-ink-press);
   }
   .skip {
     position: fixed;

@@ -61,8 +61,10 @@
     color: var(--ink);
     padding: var(--space-6);
   }
+  /* A browser whose ::backdrop doesn't inherit custom properties takes the
+     fallback, which is the token's own value. */
   dialog::backdrop {
-    background: rgb(20 21 22 / 0.45);
+    background: var(--scrim-heavy, rgb(20 21 22 / 0.45));
   }
   h2 {
     font-size: var(--title-l);
@@ -111,10 +113,10 @@
     outline: none;
   }
   input:focus {
-    border-bottom-color: var(--red);
+    border-bottom-color: var(--focus);
   }
   .error {
-    color: var(--red);
+    color: var(--danger);
     font-weight: 600;
   }
   .cancel {

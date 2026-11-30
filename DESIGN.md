@@ -220,6 +220,18 @@ A cool, near-monochrome kitchen palette (grey counter, white paper, black print)
 
 **The Thermal Paper Rule.** Every reading surface is `ticket` white on the `pass` grey. There are no tinted cards, gradients or overlays on paper; only the rail and its clips carry a gradient.
 
+**The Outpost Theme Rule.** Under Outpost, Sous wears the theme the operator picked for the portal (Outpost's service spec §18), and **under a theme the theme wins**: where this rule and the rest of this file disagree, this rule holds, and only while a theme is loaded. Sous's palette, Archivo and its 3px corners give way to the theme's colours, faces and radius; nothing of Sous's own look has to survive but the shapes (the rail and clips, square torn tickets, perforations), and even their corners scale with the theme's radius. `index.html` links `/.outpost/theme.css` ahead of the build's CSS, and `tokens.css` is the one place its `--op-*` properties are taken, by role rather than by colour:
+
+- **Paper on the counter.** In light the ticket is the theme's `bg` and the pass a shade under its `surface-raised`; in dark the pass is `bg` and the ticket a lifted `surface-raised` (chosen with `light-dark()` from the theme's `color-scheme`). Either way a ticket stands at least 1.25:1 off the pass, and `perf` is mixed from `text-dim` and `rule` to keep 2.2:1 on it. `pass-deep` and `ticket-press` are mixed to match.
+- **Three greys.** `ink` is `text`; `ink-2` and `ink-3` are `text` mixed into `text-dim` (40% and 15%), so the three levels stay apart and every one passes 4.5:1 on ticket and pass. `field` is mixed toward `text-dim` to keep 3:1 on both.
+- **Red splits by meaning.** `red` is the theme's `accent` and is only a mark: selection, the fired step, running timers, links on hover. The primary action is ink: `primary` fills with `text` and labels with `bg` (`primary-on-ink` is the same on the ink toast). `focus` (`focus`) draws the ring, the caret and a field in use; the selection wash is mixed from it. `danger` (`danger-ink`) is an error's text and an invalid field's edge, `alarm`/`on-alarm` (`danger-plate`/`on-danger`) fill a finished timer, and a step past its time and a late meal's landing time are `late` (`warn`, as a wash under `text` and as text pulled toward `text`), since running late is routine, not broken. Corners take `radius` (`--op-radius`), the rail, clips, handles and code chips in proportion to it. Without a theme every one of these is Expo Red, as above.
+- **The theme's faces.** All text, figures and the wordmark included, is set in the theme's `font-sans`, and code in `font-mono`; some themes make both monospace. `font-stretch` does nothing outside Archivo, so where a row of figures is sized for condensed Archivo it gives a little under a theme through `--themed` (1px with a theme, 0 without): the recipe's facts on a phone drop a size, the masthead's links close up.
+- **The theme's corners**, except a checkbox and a keycap, which stop at 4px: round, a checkbox reads as a radio.
+- **The rail in the theme's greys** (`rule` to `field-edge`, lit from above in both renditions), not light steel, which glares on a dark ground. Scrims are mixed from `text` in light and black in dark.
+- **The browser's bar** takes the masthead's colour at run time (`main.js`); `index.html`'s `theme-color` stays Sous's paper for without a theme. The service worker keeps the last theme it saw, so the installed app keeps it offline.
+
+Without Outpost every value falls back to the palette above and nothing changes. New colours go in `tokens.css` with a token or a mix, never as a literal in a component.
+
 ## Typography
 
 **Display Font:** Archivo Variable (with Archivo, system-ui)
@@ -270,7 +282,7 @@ The system is flat. There are no drop shadows anywhere; depth comes from paper o
 
 Tickets are square-cornered thermal paper with a torn bottom edge: a repeating 7px zigzag cut by mask, with matching bottom padding. A dashed 1.5px perforation in `perf` separates a ticket's head from its body. Panels (the recipe's ingredient and method sheets, the preview pane, cook ingredients, editor panels) are the same paper with straight edges. Section heads and facts blocks open on a heavy 3px black rule. A section head inside a panel ("For the sauce") is 800 at reading size; the first one under the panel's own rule draws no second rule.
 
-Controls take a small, almost-square 3px radius: buttons, inputs, chips, menus, the toast. The match badge is 2px. The rail is a 10px bar with a 5px radius; clips are 36 to 44px wide, 9 to 10px tall, rounded only at the bottom (0 0 3px 3px). The avatar is the one circle.
+Controls take a small, almost-square 3px radius: buttons, inputs, chips, menus, the toast. The match badge is 2px. The rail is a 10px bar with a 5px radius; clips are 36 to 44px wide, 9 to 10px tall, rounded only at the bottom (0 0 3px 3px). Each of these is written from `radius` (5px is ⁵⁄₃ of it, 2px ⅔), so under a theme they keep their proportion to its corners. The avatar is the one circle.
 
 ### Named Rules
 **The Torn Edge Rule.** The torn edge belongs only to tickets that stand for a recipe, a step or a timer (library cards and their loading ghosts, rail tickets, the recipe header, the fired and queued steps, timers). Panels, bars, dialogs and controls have straight edges.
@@ -355,7 +367,7 @@ Black slip with white text and a white-stroked button, 3px corners, rising 12px 
 - **Don't** add drop shadows, glows or lifted cards; the rail clip is the only modelled depth.
 - **Don't** put a torn edge on panels, bars, dialogs or controls.
 - **Don't** add a second ornament or an empty rail.
-- **Don't** round ticket corners or use pill shapes; controls stop at 3px.
+- **Don't** round ticket corners or use pill shapes; controls stop at 3px (under an Outpost theme, the theme's radius; see the Outpost Theme Rule).
 - **Don't** use red for decoration, static headings or inert labels.
-- **Don't** introduce a second typeface; Archivo's width and weight axes carry every role.
+- **Don't** introduce a second typeface; Archivo's width and weight axes carry every role (under an Outpost theme, the theme's faces carry them instead).
 - **Don't** place kickers or eyebrow labels above titles; tracked capitals are for ticket headers and field labels only.

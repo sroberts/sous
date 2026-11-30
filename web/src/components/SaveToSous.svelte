@@ -75,6 +75,6 @@
     overflow-wrap: anywhere;
     background: var(--ticket-press);
     padding: 1px 4px;
-    border-radius: 2px;
+    border-radius: calc(var(--radius) * 2 / 3);
   }
 </style>

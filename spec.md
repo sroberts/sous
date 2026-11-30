@@ -304,8 +304,9 @@ sample recipes, are `system`.
 
 ## 6. Logging
 
-`slog` JSON handler on stdout, one object per line, unbuffered (Outpost §7).
-No colour, no progress output.
+`slog` JSON, one object per line with `level` and `msg`, unbuffered (Outpost
+§7): warnings and errors on stderr, everything else on stdout. No colour, no
+progress output.
 
 - **Lifecycle:** `starting`, `migrated` (from/to version), `ready`,
   `shutting down`, `stopped`, and any fatal error just before a non-zero exit.
@@ -607,6 +608,7 @@ Every item from the Outpost conformance checklist (Outpost §11):
 | Logs to stdout/stderr only | §6 |
 | No long buffering | §6 |
 | No ANSI escapes | §6 |
+| Trouble on stderr | §6 |
 
 **Verified automatically.** `internal/conformance` holds a Go test that builds
 the binary and runs Outpost §13's checks against it: loopback-only bind, `/up`

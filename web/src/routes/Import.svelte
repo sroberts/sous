@@ -312,9 +312,11 @@
     font-size: var(--read);
     outline: none;
   }
-  .row input:focus,
+  .row input:focus {
+    border-bottom-color: var(--focus);
+  }
   .row input[aria-invalid='true'] {
-    border-bottom-color: var(--red);
+    border-bottom-color: var(--danger);
   }
   .text-btn {
     justify-self: start;
@@ -336,7 +338,7 @@
     text-decoration-color: var(--red);
   }
   .field-error {
-    color: var(--red);
+    color: var(--danger);
     font-size: 0.875rem;
     font-weight: 600;
   }
@@ -470,9 +472,11 @@
     line-height: var(--read-lh);
   }
   .field input:focus,
-  .field textarea:focus,
+  .field textarea:focus {
+    border-bottom-color: var(--focus);
+  }
   .field textarea[aria-invalid='true'] {
-    border-bottom-color: var(--red);
+    border-bottom-color: var(--danger);
   }
   .paste .field-error {
     margin-top: var(--space-2);
