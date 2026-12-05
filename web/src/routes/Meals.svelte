@@ -169,7 +169,7 @@
   }
   .panel {
     background: var(--ticket);
-    border-top: 3px solid var(--ink);
+    border-top: calc(var(--line) * 3) solid var(--ink);
     padding: var(--space-4) var(--space-5) var(--space-5);
   }
   .new {
@@ -197,7 +197,7 @@
     min-height: var(--control);
     font-size: max(16px, var(--read));
     border: 0;
-    border-bottom: 1.5px solid var(--field);
+    border-bottom: max(var(--line) * 1.5, 1px) solid var(--field);
     background: transparent;
     padding: var(--space-1) 0;
   }
@@ -282,7 +282,7 @@
     align-items: baseline;
     padding: var(--space-3) var(--space-5);
     background: var(--ticket);
-    border-top: 3px solid var(--ticket);
+    border-top: calc(var(--line) * 3) solid var(--ticket);
     color: inherit;
     text-decoration: none;
   }

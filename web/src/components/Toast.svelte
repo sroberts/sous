@@ -45,7 +45,8 @@
     background: var(--ink);
     color: var(--ticket);
     border-radius: var(--radius);
-    animation: rise 320ms var(--ease-out);
+    box-shadow: var(--layer-shadow);
+    animation: rise var(--op-duration, 320ms) var(--ease-out);
   }
   p {
     flex: 1;

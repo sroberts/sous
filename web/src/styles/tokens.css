@@ -52,8 +52,9 @@
   --late-ink: var(--themed-late-ink, #bb1c14);
   --late: var(--themed-late, #bb1c14);
   --on-late: var(--op-text, #fafbfc);
-  --scrim: var(--themed-scrim, rgb(20 24 28 / 0.4)); /* behind a sheet or the keys */
-  --scrim-heavy: var(--themed-scrim-heavy, rgb(20 21 22 / 0.45)); /* behind Who's cooking */
+  /* Behind a sheet or the keys, and Who's cooking: the theme's scrim. */
+  --scrim: var(--op-overlay, rgb(20 24 28 / 0.4));
+  --scrim-heavy: var(--op-overlay, rgb(20 21 22 / 0.45));
 
   /* The derived ones, valid only while the theme is there (see above). In
      light the paper is the theme's ground and the counter a shade under
@@ -77,8 +78,6 @@
   --themed-alarm-press: color-mix(in srgb, var(--op-danger-plate) 80%, #000);
   --themed-late-ink: color-mix(in srgb, var(--op-warn) 60%, var(--op-text));
   --themed-late: color-mix(in srgb, var(--op-warn) 30%, var(--themed-ticket));
-  --themed-scrim: light-dark(color-mix(in srgb, var(--op-text) 40%, transparent), rgb(0 0 0 / 0.6));
-  --themed-scrim-heavy: light-dark(color-mix(in srgb, var(--op-text) 45%, transparent), rgb(0 0 0 / 0.65));
 
   --sans: var(--op-font-sans, 'Archivo Variable', 'Archivo', system-ui, sans-serif);
   --mono: var(--op-font-mono, ui-monospace, 'SF Mono', Menlo, Consolas, monospace);
@@ -130,11 +129,49 @@
   --space-7: calc(var(--op-space, 8px) * 6);
   --space-8: calc(var(--op-space, 8px) * 8);
 
+  /* Strokes. Sous prints in weights: a 1px hairline, a 1.5px perforation,
+     a 2px control edge, 3 and 4px rules under a heading or along a
+     ticket's top. Each is a multiple of --line, the theme's border weight
+     (1px without one), so they keep their proportion to it. A theme may
+     set it to 0, so a control's or a field's own edge is never under 1px:
+     max(var(--line) * 2, 1px). */
+  --line: var(--op-border-width, 1px);
+
+  /* Focus: an outline in --focus, the theme's width and gap. */
+  --focus-w: var(--op-focus-width, 2px);
+  --focus-gap: var(--op-focus-offset, 2px);
+
+  /* A raised control (a button): the theme's shadow, none in Sous's own
+     flat print or a flat theme. */
+  --raised: var(--op-shadow-1, none);
+
+  /* A floating layer: the masthead's menus. Without a theme, paper with an
+     ink edge, as before. Under one it is the theme's raised surface with a
+     hairline and the theme's floating shadow (Outpost §18), so it stands off
+     even in a flat theme, whose shadow is none. In dark the theme's raised
+     surface sits under Sous's lifted paper (above), so the layer is lifted
+     a step further, and the hairline is Sous's perforation grey, the
+     theme's rule mixed toward its dim text: the rule alone vanishes on a
+     dark surface. Its hover is a step down from the layer. */
+  --layer: var(--themed-layer, var(--ticket));
+  --layer-press: var(--themed-layer-press, var(--ticket-press));
+  --layer-edge: var(--themed-layer-edge, 2px solid var(--ink));
+  --layer-shadow: var(--op-shadow-2, none);
+  --themed-layer: light-dark(var(--op-surface-raised), color-mix(in srgb, var(--op-text) 10%, var(--op-surface-raised)));
+  --themed-layer-press: light-dark(color-mix(in srgb, var(--op-text) 7%, var(--op-surface-raised)), color-mix(in srgb, var(--op-text) 17%, var(--op-surface-raised)));
+  --themed-layer-edge: max(var(--op-border-width), 1px) solid var(--perf);
+
+  /* Motion: a hover or press takes the theme's fast duration, something
+     arriving or leaving its other one, both on its curve. Each site keeps
+     its own duration as the fallback; Sous's curve is the one below. The
+     theme's durations are 0 under reduced motion (and base.css stops the
+     rest). Nothing waits on a transitionend. */
+  --ease-out: var(--op-ease, cubic-bezier(0.16, 1, 0.3, 1));
+
   /* Wide enough to clear a phone's notch and rounded corners on its side. */
   --gutter: max(clamp(16px, 2.5vw, 32px), env(safe-area-inset-left), env(safe-area-inset-right));
   --bar: 56px;
   --tear: 7px; /* depth of a ticket's torn edge */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (pointer: coarse) {

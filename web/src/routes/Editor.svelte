@@ -737,7 +737,7 @@
     min-height: calc(var(--control) * 40 / 44);
     margin-left: var(--space-3);
     padding-left: var(--space-4);
-    border-left: 1.5px solid var(--perf);
+    border-left: calc(var(--line) * 1.5) solid var(--perf);
     font-size: var(--ui);
     font-weight: 600;
     color: var(--ink-2);
@@ -768,7 +768,7 @@
     margin-bottom: var(--space-4);
     padding: var(--space-4) var(--space-5);
     background: var(--ticket);
-    border-top: 4px solid var(--red);
+    border-top: calc(var(--line) * 4) solid var(--red);
   }
   .notice-acts {
     display: flex;
@@ -787,12 +787,12 @@
     padding: var(--space-5) var(--space-5) var(--space-6);
   }
   .main {
-    border-top: 3px solid var(--ink);
+    border-top: calc(var(--line) * 3) solid var(--ink);
   }
   .title {
     width: 100%;
     border: 0;
-    border-bottom: 2px solid var(--ink);
+    border-bottom: max(var(--line) * 2, 1px) solid var(--ink);
     background: none;
     font-size: var(--title-xl);
     font-weight: var(--weight-head);
@@ -829,7 +829,7 @@
   .times input {
     width: 100%;
     border: 0;
-    border-bottom: 1.5px solid var(--field);
+    border-bottom: max(var(--line) * 1.5, 1px) solid var(--field);
     background: none;
     padding: var(--space-2) 0;
     outline: none;
@@ -856,7 +856,7 @@
     align-items: baseline;
     gap: var(--space-1) var(--space-4);
     padding-bottom: var(--space-2);
-    border-bottom: 3px solid var(--ink);
+    border-bottom: calc(var(--line) * 3) solid var(--ink);
   }
   .hint {
     font-size: var(--small);
@@ -875,7 +875,7 @@
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 36px;
     gap: var(--space-4);
     align-items: center;
-    border-bottom: 1.5px dashed var(--ticket-press);
+    border-bottom: calc(var(--line) * 1.5) dashed var(--ticket-press);
   }
   .lines textarea {
     width: 100%;
@@ -991,7 +991,7 @@
     align-items: flex-end;
     gap: var(--space-2) var(--space-4);
     padding: var(--space-2) 0 var(--space-3);
-    border-top: 1.5px dashed var(--perf);
+    border-top: calc(var(--line) * 1.5) dashed var(--perf);
   }
   .tf {
     display: grid;
@@ -1004,7 +1004,7 @@
     width: 6.5rem;
     min-height: calc(var(--control) * 40 / 44);
     border: 0;
-    border-bottom: 1.5px solid var(--field);
+    border-bottom: max(var(--line) * 1.5, 1px) solid var(--field);
     background: transparent;
     font-size: max(16px, var(--ui));
   }
@@ -1016,7 +1016,7 @@
     min-height: calc(var(--control) * 40 / 44);
     font-size: max(16px, var(--ui));
     background: var(--ticket);
-    border: 2px solid var(--ink);
+    border: max(var(--line) * 2, 1px) solid var(--ink);
     border-radius: var(--radius);
   }
   .tf.check {
@@ -1165,7 +1165,7 @@
     display: inline-flex;
     align-items: center;
     padding-left: var(--space-3);
-    border: 2px solid var(--ink);
+    border: max(var(--line) * 2, 1px) solid var(--ink);
     border-radius: var(--radius);
     font-size: var(--text-sm);
     font-weight: 700;
@@ -1256,7 +1256,7 @@
       flex-wrap: wrap;
       padding: var(--space-3) var(--gutter) max(var(--space-3), env(safe-area-inset-bottom));
       background: var(--ticket);
-      border-top: 1px solid var(--perf);
+      border-top: var(--line) solid var(--perf);
     }
     .state:empty {
       display: none;

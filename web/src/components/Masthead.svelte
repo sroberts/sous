@@ -1,11 +1,18 @@
 <script>
   import { flushSync } from 'svelte';
-  import { Search, Plus, Link2, ChevronDown, Check, ExternalLink, CloudOff } from '@lucide/svelte';
+  import { Search, Plus, Link2, ChevronDown, ChevronLeft, Check, ExternalLink, CloudOff, LogOut } from '@lucide/svelte';
   import { route, go, link, stage, commit } from '../lib/router.svelte.js';
   import { session, choosePerson } from '../lib/session.svelte.js';
   import { net, isOffline } from '../lib/net.svelte.js';
+  import { loadFrame } from '../lib/frame.js';
 
   let menuOpen = $state(false);
+  // Behind Outpost, the way home to the portal and the sign-out to post
+  // (lib/frame.js); both null on Sous's own.
+  let frame = $state({ portal: null, signOut: null });
+  $effect(() => {
+    loadFrame().then((f) => (frame = f));
+  });
   let addOpen = $state(false); // New recipe and Import, on narrower screens
   let field;
   let addWrap = $state();
@@ -151,6 +158,11 @@
 <svelte:window onkeydown={onkey} {onpointerdown} />
 
 <header class="bar" class:hidden class:instant bind:this={bar} onfocusin={() => (hidden = false)}>
+  {#if frame.portal}
+    <!-- Home to the Outpost portal, ahead of Sous's own name, as every app
+         on the Outpost has it (outpost-spec.md §18). -->
+    <a class="home" href={frame.portal.url}><ChevronLeft aria-hidden="true" /><span class="home-name">{frame.portal.name}</span><span class="visually-hidden">, all apps</span></a>
+  {/if}
   <a class="mark" href="/" use:link aria-label="Sous, the library">Sous</a>
   <nav aria-label="Library">
     <a href="/" use:link class:on={route.name === 'library' && !show} aria-current={route.name === 'library' && !show ? 'page' : undefined}>Library</a>
@@ -185,7 +197,7 @@
     {#if session.outpost}
       <!-- Outpost's login decides who this is, so there is no one to switch
            to; the menu leads back to Outpost for the account and sign-out. -->
-      {#if session.portal}
+      {#if session.portal || frame.signOut}
         <button class="who-btn" aria-haspopup="menu" aria-expanded={menuOpen} onclick={() => (menuOpen = !menuOpen)}>
           <span class="avatar fig" aria-hidden="true">{session.person.name.slice(0, 1)}</span>
           <span class="name">{session.person.name}</span>
@@ -194,9 +206,21 @@
         {#if menuOpen}
           <ul class="menu" role="menu">
             <li role="none" class="note label">Signed in with Outpost</li>
-            <li role="none"><a role="menuitem" href="{session.portal}/account">Account and sign out<ExternalLink size={16} aria-hidden="true" /></a></li>
-            <li role="none"><a role="menuitem" href="{session.portal}/">All apps<ExternalLink size={16} aria-hidden="true" /></a></li>
+            {#if session.portal}
+              <li role="none"><a role="menuitem" href="{session.portal}/account">{frame.signOut ? 'Account' : 'Account and sign out'}<ExternalLink size={16} aria-hidden="true" /></a></li>
+            {/if}
+            {#if session.portal || frame.portal}
+              <li role="none"><a role="menuitem" href={frame.portal?.url ?? `${session.portal}/`}>All apps<ExternalLink size={16} aria-hidden="true" /></a></li>
+            {/if}
             <li role="none"><a role="menuitem" href="/assistants" use:link onclick={() => (menuOpen = false)}>Connect an AI assistant</a></li>
+            {#if frame.signOut}
+              <!-- Sign-out is a form posted to the gateway, never a link. -->
+              <li role="none" class="sep">
+                <form method="post" action={frame.signOut}>
+                  <button role="menuitem" type="submit">Sign out<LogOut size={16} aria-hidden="true" /></button>
+                </form>
+              </li>
+            {/if}
           </ul>
         {/if}
       {:else}
@@ -244,9 +268,27 @@
     gap: var(--space-5);
     padding: 0 var(--gutter);
     background: var(--ticket);
-    border-bottom: 1px solid var(--perf);
+    border-bottom: var(--line) solid var(--perf);
     /* Stays put while the page under it changes (lib/router.svelte.js). */
     view-transition-name: masthead;
+  }
+  /* The way home: quiet, ahead of the name, set off from it by a rule. */
+  .home {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: var(--control);
+    margin-right: calc(var(--space-5) * -1 + var(--space-3));
+    padding-right: var(--space-3);
+    border-right: var(--line) solid var(--perf);
+    font-size: var(--ui);
+    font-weight: 600;
+    color: var(--ink-2);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .home:hover {
+    color: var(--ink);
   }
   .mark {
     font-size: calc(var(--rem) * 1.5);
@@ -287,7 +329,7 @@
     flex-shrink: 1;
     height: calc(var(--control) * 40 / 44);
     padding: 0 var(--space-3);
-    border: 2px solid var(--ink);
+    border: max(var(--line) * 2, 1px) solid var(--ink);
     border-radius: var(--radius);
     background: var(--ticket);
     color: var(--ink-2);
@@ -317,7 +359,7 @@
   kbd {
     font: 600 0.75rem var(--sans);
     color: var(--ink-3);
-    border: 1px solid var(--perf);
+    border: max(var(--line), 1px) solid var(--perf);
     border-radius: min(var(--radius), 4px); /* a keycap, even where the theme rounds */
     padding: 1px 5px;
   }
@@ -379,9 +421,10 @@
     top: calc(100% + 6px);
     min-width: 220px;
     padding: var(--space-1) 0;
-    background: var(--ticket);
-    border: 2px solid var(--ink);
+    background: var(--layer);
+    border: var(--layer-edge);
     border-radius: var(--radius);
+    box-shadow: var(--layer-shadow);
   }
   .menu button,
   .menu a {
@@ -401,7 +444,7 @@
   .menu .sep {
     margin-top: var(--space-1);
     padding-top: var(--space-1);
-    border-top: 1px solid var(--perf);
+    border-top: var(--line) solid var(--perf);
   }
   .menu .note {
     padding: var(--space-2) var(--space-4) var(--space-1);
@@ -409,7 +452,7 @@
   }
   .menu a:hover,
   .menu button:hover {
-    background: var(--ticket-press);
+    background: var(--layer-press);
   }
   .menu :global(svg) {
     color: var(--ink-2);
@@ -473,7 +516,7 @@
   }
   @media (max-width: 760px) {
     .bar {
-      transition: transform 240ms var(--ease-out);
+      transition: transform var(--op-duration, 240ms) var(--ease-out);
       height: auto;
       flex-wrap: wrap;
       gap: var(--space-2) var(--space-4);
@@ -504,6 +547,22 @@
     }
     kbd {
       display: none;
+    }
+    .home {
+      margin-right: calc(var(--space-4) * -1 + var(--space-2));
+      padding-right: var(--space-2);
+    }
+  }
+  /* A phone's first row is the way home, the name, Add and the person; the
+     portal's name gives way to its arrow, and stays for a screen reader. */
+  @media (max-width: 480px) {
+    .home-name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
   }
 </style>

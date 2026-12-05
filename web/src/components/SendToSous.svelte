@@ -62,7 +62,7 @@
     font-size: var(--title-m);
     font-weight: var(--weight-head);
     padding-bottom: var(--space-2);
-    border-bottom: 3px solid var(--ink);
+    border-bottom: calc(var(--line) * 3) solid var(--ink);
   }
   .lede {
     margin-top: var(--space-3);
@@ -108,13 +108,13 @@
     top: 50%;
     margin-top: -10px;
     color: var(--ink-2);
-    transition: transform 200ms var(--ease-out);
+    transition: transform var(--op-duration, 200ms) var(--ease-out);
   }
   .way[open] summary :global(.chev) {
     transform: rotate(180deg);
   }
   .way[open] summary {
-    border-bottom: 1.5px dashed var(--perf);
+    border-bottom: calc(var(--line) * 1.5) dashed var(--perf);
   }
   .way > :global(.inner) {
     padding: var(--space-4) var(--space-5) var(--space-5);
@@ -154,7 +154,7 @@
     gap: var(--space-2);
     align-items: baseline;
     padding-bottom: var(--space-2);
-    border-bottom: 1.5px dashed var(--ticket-press);
+    border-bottom: calc(var(--line) * 1.5) dashed var(--ticket-press);
   }
   .steps .n {
     font-size: calc(var(--rem) * 1.375);

@@ -648,10 +648,11 @@
   .keys {
     width: min(28rem, calc(100% - 2 * var(--gutter)));
     padding: var(--space-5);
-    border: 0;
-    border-top: 3px solid var(--ink);
+    border: var(--themed-layer-edge, 0);
+    border-top: calc(var(--line) * 3) solid var(--ink);
     background: var(--ticket);
     color: var(--ink);
+    box-shadow: var(--layer-shadow);
   }
   /* The fallback is the token's own value, for a browser whose ::backdrop
      doesn't inherit custom properties. */
@@ -660,7 +661,7 @@
   }
   .keys h2 {
     padding-bottom: var(--space-2);
-    border-bottom: 3px solid var(--ink);
+    border-bottom: calc(var(--line) * 3) solid var(--ink);
   }
   .keys dl {
     margin: var(--space-2) 0 var(--space-4);
@@ -671,7 +672,7 @@
     gap: var(--space-3);
     align-items: baseline;
     padding: var(--space-2) 0;
-    border-bottom: 1.5px dashed var(--ticket-press);
+    border-bottom: calc(var(--line) * 1.5) dashed var(--ticket-press);
   }
   .keys dd {
     margin: 0;
@@ -680,7 +681,7 @@
     display: inline-block;
     min-width: 1.75rem;
     padding: 1px var(--space-1);
-    border: 1.5px solid var(--ink-3);
+    border: max(var(--line) * 1.5, 1px) solid var(--ink-3);
     border-radius: min(var(--radius), 4px); /* a keycap, even where the theme rounds */
     font-family: inherit;
     font-size: var(--text-sm);
@@ -710,7 +711,7 @@
   }
   .panel {
     background: var(--ticket);
-    border-top: 3px solid var(--ink);
+    border-top: calc(var(--line) * 3) solid var(--ink);
     padding: var(--space-4) var(--space-5) var(--space-5);
   }
   .panel .label {
@@ -751,7 +752,7 @@
     gap: var(--space-3) var(--space-6);
     margin: 0;
     padding-top: var(--space-3);
-    border-top: 3px solid var(--ink);
+    border-top: calc(var(--line) * 3) solid var(--ink);
   }
   .facts div {
     min-width: 4.5rem;
@@ -762,7 +763,7 @@
   }
   .late-block {
     padding-top: var(--space-3);
-    border-top: 1.5px dashed var(--perf);
+    border-top: calc(var(--line) * 1.5) dashed var(--perf);
   }
   .unit {
     margin-left: 0.25em;
@@ -803,9 +804,9 @@
   }
   .items li {
     padding: var(--space-3) 0;
-    border-bottom: 1.5px dashed var(--ticket-press);
+    border-bottom: calc(var(--line) * 1.5) dashed var(--ticket-press);
     outline: none;
-    transition: background-color 600ms var(--ease-out);
+    transition: background-color calc(var(--op-duration, 200ms) * 3) var(--ease-out);
   }
   .it-title {
     display: flex;
@@ -910,7 +911,7 @@
     font-size: max(16px, var(--ui));
     font-weight: 600;
     background: var(--ticket);
-    border: 2px solid var(--ink);
+    border: max(var(--line) * 2, 1px) solid var(--ink);
     border-radius: var(--radius);
     padding: 0 var(--space-2);
   }
@@ -933,7 +934,7 @@
     align-items: center;
     gap: var(--space-2);
     margin-top: var(--space-3);
-    border-bottom: 1.5px solid var(--field);
+    border-bottom: max(var(--line) * 1.5, 1px) solid var(--field);
     color: var(--ink-3);
   }
   .add:focus-within {
@@ -986,7 +987,7 @@
     gap: var(--space-1);
   }
   .field input {
-    border-bottom: 1.5px solid var(--field);
+    border-bottom: max(var(--line) * 1.5, 1px) solid var(--field);
   }
   .field input:focus {
     border-bottom-color: var(--focus);
@@ -1062,7 +1063,7 @@
     position: relative;
     margin: var(--space-4) 0 0;
     padding: var(--space-3) 0 var(--space-2);
-    border-top: 1.5px dashed var(--perf);
+    border-top: calc(var(--line) * 1.5) dashed var(--perf);
   }
   .axis {
     position: relative;
@@ -1085,7 +1086,7 @@
     grid-template-columns: var(--lane-name) minmax(0, 1fr);
     align-items: start;
     padding: 4px 0;
-    border-bottom: 1px solid var(--ticket-press);
+    border-bottom: var(--line) solid var(--ticket-press);
   }
   .lane-name {
     font-size: var(--small);
@@ -1105,7 +1106,7 @@
     position: absolute;
     top: -4px;
     bottom: -4px;
-    border-left: 1px dashed var(--ticket-press);
+    border-left: var(--line) dashed var(--ticket-press);
   }
   .bar {
     position: absolute;
@@ -1146,8 +1147,8 @@
     box-shadow: none;
   }
   .bar:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 2px;
+    outline: var(--focus-w) solid var(--focus);
+    outline-offset: var(--focus-gap);
     z-index: 1;
   }
   .bar.was {
@@ -1170,7 +1171,7 @@
     display: none;
     margin: var(--space-3) 0 0;
     padding: var(--space-3) 0 0;
-    border-top: 1.5px dashed var(--perf);
+    border-top: calc(var(--line) * 1.5) dashed var(--perf);
     font-size: var(--ui);
     color: var(--ink-2);
   }
@@ -1198,7 +1199,7 @@
     top: var(--space-3);
     bottom: 26px;
     width: 0;
-    border-left: 2px solid var(--red);
+    border-left: calc(var(--line) * 2) solid var(--red);
   }
   .legend {
     display: flex;
@@ -1234,7 +1235,7 @@
     gap: var(--space-3);
     margin: var(--space-5) 0 var(--space-1);
     padding-top: var(--space-2);
-    border-top: 3px solid var(--ink);
+    border-top: calc(var(--line) * 3) solid var(--ink);
     font-size: var(--read);
     font-weight: 800;
   }
@@ -1256,9 +1257,9 @@
     gap: var(--space-3);
     align-items: start;
     padding: var(--space-2) 0;
-    border-bottom: 1.5px dashed var(--ticket-press);
+    border-bottom: calc(var(--line) * 1.5) dashed var(--ticket-press);
     outline: none;
-    transition: background-color 600ms var(--ease-out);
+    transition: background-color calc(var(--op-duration, 200ms) * 3) var(--ease-out);
   }
   .task .when {
     font-size: calc(var(--rem) * 1.5);
@@ -1310,7 +1311,7 @@
     gap: var(--space-3);
     margin: var(--space-1) 0;
     padding-top: var(--space-1);
-    border-top: 2px solid var(--red);
+    border-top: calc(var(--line) * 2) solid var(--red);
     font-size: var(--label);
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -1404,7 +1405,7 @@
   .section {
     margin: var(--space-6) 0 var(--space-1);
     padding-top: var(--space-2);
-    border-top: 1.5px dashed var(--perf);
+    border-top: calc(var(--line) * 1.5) dashed var(--perf);
     font-size: var(--label);
     font-weight: 700;
     letter-spacing: 0.12em;

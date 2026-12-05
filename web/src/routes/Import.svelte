@@ -286,7 +286,7 @@
   }
   .panel {
     background: var(--ticket);
-    border-top: 3px solid var(--ink);
+    border-top: calc(var(--line) * 3) solid var(--ink);
     padding: var(--space-4) var(--space-5) var(--space-5);
   }
   .fetch {
@@ -307,7 +307,7 @@
     min-width: 0;
     height: var(--control);
     border: 0;
-    border-bottom: 2px solid var(--ink);
+    border-bottom: max(var(--line) * 2, 1px) solid var(--ink);
     background: none;
     font-size: var(--read);
     outline: none;
@@ -383,6 +383,14 @@
       transform: translateX(340%);
     }
   }
+  /* A loop the theme's durations can't reach: under reduced motion the
+     bar holds still across the track rather than sliding. */
+  @media (prefers-reduced-motion: reduce) {
+    .progress span {
+      width: 100%;
+      animation: none;
+    }
+  }
   .slow {
     color: var(--ink-2);
     min-height: 1.55em;
@@ -421,7 +429,7 @@
   .found .label {
     color: var(--ink-3);
     padding-bottom: var(--space-1);
-    border-bottom: 1.5px dashed var(--perf);
+    border-bottom: calc(var(--line) * 1.5) dashed var(--perf);
   }
   .found img {
     width: 100%;
@@ -460,7 +468,7 @@
   .field textarea {
     width: 100%;
     border: 0;
-    border-bottom: 1.5px solid var(--field);
+    border-bottom: max(var(--line) * 1.5, 1px) solid var(--field);
     background: none;
     padding: var(--space-2) 0;
     outline: none;

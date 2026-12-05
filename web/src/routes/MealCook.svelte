@@ -461,7 +461,7 @@
     padding: var(--space-2) var(--gutter);
     padding-top: max(var(--space-2), env(safe-area-inset-top));
     background: var(--ticket);
-    border-bottom: 1px solid var(--perf);
+    border-bottom: var(--line) solid var(--perf);
   }
   .icon-btn {
     display: inline-grid;
@@ -505,7 +505,7 @@
     gap: var(--space-2);
     min-height: calc(var(--control) * 52 / 44);
     padding: 0 var(--space-3);
-    border: 2px solid var(--ink);
+    border: max(var(--line) * 2, 1px) solid var(--ink);
     border-radius: var(--radius);
     background: none;
     align-self: center;
@@ -525,7 +525,7 @@
     z-index: 4;
     padding: var(--space-4) var(--gutter);
     background: var(--ticket);
-    border-bottom: 3px solid var(--ink);
+    border-bottom: calc(var(--line) * 3) solid var(--ink);
   }
   .problem {
     padding: var(--space-2) var(--gutter);
@@ -556,7 +556,7 @@
     margin-bottom: var(--space-4);
     padding: var(--space-1) var(--space-5);
     background: var(--ticket);
-    border-top: 3px solid var(--ink);
+    border-top: calc(var(--line) * 3) solid var(--ink);
   }
   .m-row {
     width: 100%;
@@ -597,7 +597,7 @@
     justify-content: space-between;
     gap: var(--space-2) var(--space-4);
     padding: var(--space-2) 0;
-    border-top: 1.5px dashed var(--ticket-press);
+    border-top: calc(var(--line) * 1.5) dashed var(--ticket-press);
   }
   .m-acts {
     display: flex;
@@ -728,8 +728,8 @@
     color: var(--ink-2);
   }
   .acts .btn :global(svg) {
-    width: 22px;
-    height: 22px;
+    width: calc(var(--op-icon-size, 15px) * 22 / 15);
+    height: calc(var(--op-icon-size, 15px) * 22 / 15);
   }
   .open {
     justify-self: start;
@@ -908,7 +908,7 @@
   }
   .panel {
     background: var(--ticket);
-    border-top: 3px solid var(--ink);
+    border-top: calc(var(--line) * 3) solid var(--ink);
     padding: var(--space-4) var(--space-5) var(--space-5);
   }
   .panel .label {
@@ -925,7 +925,7 @@
     gap: var(--space-3);
     align-items: baseline;
     padding: var(--space-2) 0;
-    border-bottom: 1.5px dashed var(--ticket-press);
+    border-bottom: calc(var(--line) * 1.5) dashed var(--ticket-press);
   }
   .list .when {
     font-size: calc(var(--rem) * 1.625);

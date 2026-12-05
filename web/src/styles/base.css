@@ -101,8 +101,8 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
+  outline: var(--focus-w) solid var(--focus);
+  outline-offset: var(--focus-gap);
 }
 
 /* A page heading takes focus only from the router, on arriving at the page,
@@ -159,7 +159,7 @@ img {
 /* The perforation between a ticket's head and body. */
 .perf {
   border: 0;
-  border-top: 1.5px dashed var(--perf);
+  border-top: calc(var(--line) * 1.5) dashed var(--perf);
   margin: 0;
 }
 
@@ -177,15 +177,18 @@ img {
   gap: var(--space-2);
   min-height: var(--control);
   padding: 0 var(--space-4);
-  border: 2px solid var(--ink);
+  border: max(var(--line) * 2, 1px) solid var(--ink);
   border-radius: var(--radius);
   background: var(--ticket);
+  box-shadow: var(--raised);
   font-size: var(--ui);
   font-weight: 700;
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 120ms, color 120ms, border-color 120ms;
+  transition-property: background-color, color, border-color;
+  transition-duration: var(--op-duration-fast, 120ms);
+  transition-timing-function: var(--op-ease, ease);
   /* Its own :active shows the press, so no grey browser flash, and a long
      press doesn't select its label. */
   -webkit-tap-highlight-color: transparent;
@@ -220,6 +223,7 @@ img {
 .btn.quiet {
   border-color: transparent;
   background: transparent;
+  box-shadow: none;
 }
 
 @media (hover: hover) {
@@ -237,14 +241,65 @@ img {
   border-color: var(--perf);
   color: var(--ink-3);
   background: transparent;
+  box-shadow: none;
   cursor: not-allowed;
 }
 
 .btn svg {
-  width: 18px;
-  height: 18px;
-  stroke-width: 2;
+  width: calc(var(--op-icon-size, 15px) * 18 / 15);
+  height: calc(var(--op-icon-size, 15px) * 18 / 15);
+  stroke-width: var(--op-icon-stroke, 2);
   flex: none;
+}
+
+/* Icons are Lucide's: outline on a 24-unit grid, in currentColor. The theme
+   sets their line (its stroke is on the same 24-unit grid, so it is used as
+   it is), their corners and ends, and their size in em of the text beside
+   them. Sous sizes each icon (its size attribute) for its 15px UI text, so
+   under a theme an icon keeps that proportion: the theme's size times its
+   own over 15, which is its own size exactly without a theme. An icon alone
+   in a big button stays big that way. :where() keeps these under any
+   component's own rule. A check drawn heavier (stroke-width 3) keeps its
+   proportion to the theme's line. */
+svg.lucide {
+  stroke-width: var(--op-icon-stroke, 2);
+  stroke-linejoin: var(--op-icon-join, round);
+  stroke-linecap: var(--op-icon-cap, round);
+}
+svg.lucide[stroke-width='3'] {
+  stroke-width: calc(var(--op-icon-stroke, 2) * 1.5);
+}
+:where(svg.lucide[width='13']) {
+  width: calc(var(--op-icon-size, 15px) * 13 / 15);
+  height: calc(var(--op-icon-size, 15px) * 13 / 15);
+}
+:where(svg.lucide[width='14']) {
+  width: calc(var(--op-icon-size, 15px) * 14 / 15);
+  height: calc(var(--op-icon-size, 15px) * 14 / 15);
+}
+:where(svg.lucide[width='15']) {
+  width: calc(var(--op-icon-size, 15px) * 15 / 15);
+  height: calc(var(--op-icon-size, 15px) * 15 / 15);
+}
+:where(svg.lucide[width='16']) {
+  width: calc(var(--op-icon-size, 15px) * 16 / 15);
+  height: calc(var(--op-icon-size, 15px) * 16 / 15);
+}
+:where(svg.lucide[width='17']) {
+  width: calc(var(--op-icon-size, 15px) * 17 / 15);
+  height: calc(var(--op-icon-size, 15px) * 17 / 15);
+}
+:where(svg.lucide[width='18']) {
+  width: calc(var(--op-icon-size, 15px) * 18 / 15);
+  height: calc(var(--op-icon-size, 15px) * 18 / 15);
+}
+:where(svg.lucide[width='20']) {
+  width: calc(var(--op-icon-size, 15px) * 20 / 15);
+  height: calc(var(--op-icon-size, 15px) * 20 / 15);
+}
+:where(svg.lucide[width='24']) {
+  width: calc(var(--op-icon-size, 15px) * 24 / 15);
+  height: calc(var(--op-icon-size, 15px) * 24 / 15);
 }
 
 .visually-hidden {
@@ -260,11 +315,11 @@ img {
    (lib/router.svelte.js starts it). The masthead holds still above it. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 160ms;
+  animation-duration: var(--op-duration, 160ms);
   animation-timing-function: var(--ease-out);
 }
 ::view-transition-group(masthead) {
-  animation-duration: 160ms;
+  animation-duration: var(--op-duration, 160ms);
   animation-timing-function: var(--ease-out);
 }
 

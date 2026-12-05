@@ -179,7 +179,7 @@
   .panel {
     margin-top: var(--space-5);
     background: var(--ticket);
-    border-top: 3px solid var(--ink);
+    border-top: calc(var(--line) * 3) solid var(--ink);
     padding: var(--space-4) var(--space-5) var(--space-5);
     display: grid;
     gap: var(--space-5);
@@ -188,7 +188,7 @@
     border: 0;
     margin: 0;
     padding: 0 0 var(--space-4);
-    border-bottom: 1.5px dashed var(--perf);
+    border-bottom: calc(var(--line) * 1.5) dashed var(--perf);
     display: grid;
     gap: var(--space-2);
   }
@@ -239,7 +239,7 @@
     min-height: var(--control);
     font-size: max(16px, var(--read));
     border: 0;
-    border-bottom: 1.5px solid var(--field);
+    border-bottom: max(var(--line) * 1.5, 1px) solid var(--field);
     background: transparent;
     padding: var(--space-1) 0;
   }

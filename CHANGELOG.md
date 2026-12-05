@@ -20,6 +20,14 @@ include breaking changes, and they're called out here.
   type scale and density, so a compact theme makes Sous tighter on a desk.
   On a touch screen buttons are never smaller than they were. Without
   Outpost the sizes are unchanged.
+- Under Outpost, the masthead starts with a link back to the Outpost
+  portal, and the person menu has a Sign out that signs you out of
+  Outpost. Sous also follows the rest of the theme: the weight of its
+  lines, shadows on buttons and menus where the theme has them (a menu
+  stands off even in a flat theme), the dimming behind a dialog, the focus
+  ring, how fast things move, and the size and line of its icons. With
+  reduced motion asked for, the import's progress bar holds still.
+  Without Outpost nothing changes.
 
 ### Changed
 - Warnings and errors are logged on stderr, the rest on stdout, still one

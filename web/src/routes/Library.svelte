@@ -488,7 +488,7 @@
     overflow-y: auto;
     scrollbar-width: thin;
     padding: var(--space-4) 0 var(--space-6);
-    border-right: 1px solid var(--perf);
+    border-right: var(--line) solid var(--perf);
   }
   /* Tickets and courses show their own press (:active), not the browser's
      grey flash. */
@@ -579,7 +579,7 @@
     padding: var(--space-4) var(--space-4) calc(var(--space-4) + var(--tear));
     text-decoration: none;
     transform-origin: top center;
-    transition: transform 240ms var(--ease-out);
+    transition: transform var(--op-duration, 240ms) var(--ease-out);
   }
   .hang:hover,
   .hang:active {
@@ -675,7 +675,7 @@
     min-height: calc(var(--control) * 40 / 44);
     padding: 0 var(--space-2) 0 var(--space-3);
     background: var(--ticket);
-    border: 2px solid var(--field);
+    border: max(var(--line) * 2, 1px) solid var(--field);
     border-radius: var(--radius);
     align-self: center;
   }
@@ -690,7 +690,7 @@
     align-items: center;
     gap: 2px;
     padding-left: var(--space-2);
-    border: 2px solid var(--ink);
+    border: max(var(--line) * 2, 1px) solid var(--ink);
     border-radius: var(--radius);
     font-size: var(--text-sm);
     font-weight: 700;
@@ -746,8 +746,8 @@
     flex-direction: column;
     height: 100%;
     text-decoration: none;
-    border-top: 3px solid var(--ticket);
-    transition: background-color 120ms;
+    border-top: calc(var(--line) * 3) solid var(--ticket);
+    transition: background-color var(--op-duration-fast, 120ms) var(--op-ease, ease);
   }
   .card:hover,
   .card:active {
@@ -761,8 +761,8 @@
      drawn on the list item that holds it. */
   .grid > li:has(> .card:focus-visible),
   .hung > li:has(> .hang:focus-visible) {
-    outline: 2px solid var(--focus);
-    outline-offset: 2px;
+    outline: var(--focus-w) solid var(--focus);
+    outline-offset: var(--focus-gap);
   }
   .card:focus-visible,
   .hang:focus-visible {
@@ -825,7 +825,7 @@
   .match {
     font-size: var(--text-sm);
     padding: 2px 4px;
-    border: 1.5px solid var(--ink-3);
+    border: max(var(--line) * 1.5, 1px) solid var(--ink-3);
     border-radius: calc(var(--radius) * 2 / 3);
     color: var(--ink-2);
   }
@@ -859,7 +859,7 @@
     overflow-y: auto;
     scrollbar-width: thin;
     background: var(--ticket);
-    border-left: 1px solid var(--perf);
+    border-left: var(--line) solid var(--perf);
   }
 
   @media (max-width: 860px) {

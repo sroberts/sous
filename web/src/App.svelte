@@ -112,7 +112,8 @@
     padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5);
     background: var(--ink);
     color: var(--ticket);
-    border-top: 4px solid var(--red);
+    border-top: calc(var(--line) * 4) solid var(--red);
+    box-shadow: var(--layer-shadow);
   }
   .signed-out p {
     flex: 1;

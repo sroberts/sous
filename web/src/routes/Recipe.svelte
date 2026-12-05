@@ -1154,8 +1154,8 @@
     margin: 0 calc(var(--gutter) * -1) calc(var(--space-4) * -1);
     padding: 0 var(--gutter);
     background: var(--pass);
-    border-bottom: 1px solid var(--perf);
-    transition: top 240ms var(--ease-out);
+    border-bottom: var(--line) solid var(--perf);
+    transition: top var(--op-duration, 240ms) var(--ease-out);
   }
   /* The tabs take their own width, a tab bar's, with Cook at the far end;
      halves would be uneven once Cook claims its space. */
@@ -1187,7 +1187,7 @@
     min-height: calc(var(--control) * 52 / 44);
     padding: var(--space-3) var(--space-1) 0;
     border: 0;
-    border-bottom: 3px solid transparent;
+    border-bottom: calc(var(--line) * 3) solid transparent;
     background: none;
     font-size: var(--ui);
     font-weight: 700;
@@ -1312,7 +1312,7 @@
     min-height: var(--control);
     padding: var(--space-6) 0 var(--space-2);
     border: 0;
-    border-bottom: 1px solid var(--perf);
+    border-bottom: var(--line) solid var(--perf);
     background: linear-gradient(to bottom, transparent, var(--ticket) 55%);
     font-size: var(--text-sm);
     font-weight: 700;
@@ -1349,10 +1349,10 @@
     display: flex;
     align-items: center;
     padding: 0 var(--space-5);
-    border-top: 1px solid var(--perf);
+    border-top: var(--line) solid var(--perf);
     background: var(--ticket);
     visibility: hidden;
-    transition: visibility 0s 160ms;
+    transition: visibility 0s var(--op-duration, 160ms);
   }
   /* The band's paper is there at once, so no row shows through it; only
      the button fades. */
@@ -1364,7 +1364,7 @@
     flex: 1;
     min-height: calc(var(--control) * 48 / 44);
     opacity: 0;
-    transition: opacity 160ms var(--ease-out);
+    transition: opacity var(--op-duration, 160ms) var(--ease-out);
   }
   .col-cook.shown .btn {
     opacity: 1;
@@ -1375,7 +1375,7 @@
     align-items: center;
     min-height: 2.25rem;
     padding-bottom: var(--space-2);
-    border-bottom: 3px solid var(--ink);
+    border-bottom: calc(var(--line) * 3) solid var(--ink);
   }
   .steps {
     color: var(--ink-3);
@@ -1406,7 +1406,7 @@
     font-weight: var(--weight-head);
     margin: var(--space-6) 0 0;
     padding: var(--space-2) 0 var(--space-1);
-    border-top: 3px solid var(--ink);
+    border-top: calc(var(--line) * 3) solid var(--ink);
   }
   .col-head + .sect,
   .col-head + .group > .sect {
@@ -1420,7 +1420,7 @@
     grid-template-columns: 5.25rem 1fr;
     gap: var(--space-3);
     padding: var(--space-2) 0;
-    border-bottom: 1.5px dashed var(--ticket-press);
+    border-bottom: calc(var(--line) * 1.5) dashed var(--ticket-press);
     line-height: 1.4;
   }
   .ingredients li.raw,
@@ -1460,7 +1460,7 @@
     margin-top: 0;
     padding-block: 3px 0;
     padding-right: 8rem;
-    border-top: 3px solid var(--ink);
+    border-top: calc(var(--line) * 3) solid var(--ink);
   }
   .amt {
     font-size: calc(var(--rem) * 1.1875);
@@ -1477,7 +1477,7 @@
     grid-template-columns: 3rem minmax(0, 58ch);
     gap: var(--space-3);
     padding: var(--space-4) 0;
-    border-bottom: 1.5px dashed var(--ticket-press);
+    border-bottom: calc(var(--line) * 1.5) dashed var(--ticket-press);
   }
   .n {
     font-size: calc(var(--rem) * 2);
@@ -1485,7 +1485,7 @@
   .aside-h {
     margin-top: var(--space-7);
     padding-bottom: var(--space-2);
-    border-bottom: 3px solid var(--ink);
+    border-bottom: calc(var(--line) * 3) solid var(--ink);
   }
   .notes {
     margin-top: var(--space-3);
@@ -1560,9 +1560,9 @@
     z-index: 5;
     padding: var(--space-2) var(--gutter) calc(var(--space-2) + env(safe-area-inset-bottom));
     background: var(--ticket);
-    border-top: 1px solid var(--perf);
+    border-top: var(--line) solid var(--perf);
     transform: translateY(100%);
-    transition: transform 200ms var(--ease-out);
+    transition: transform var(--op-duration, 200ms) var(--ease-out);
   }
   .peek.shown {
     transform: none;
@@ -1579,14 +1579,15 @@
     max-width: none;
     max-height: min(58dvh, 100dvh - 6rem);
     transition:
-      transform 160ms var(--ease-out),
-      max-height 200ms var(--ease-out);
+      transform var(--op-duration, 160ms) var(--ease-out),
+      max-height var(--op-duration, 200ms) var(--ease-out);
     margin: 0;
     padding: 0;
     border: 0;
-    border-top: 3px solid var(--ink);
+    border-top: calc(var(--line) * 3) solid var(--ink);
     background: var(--ticket);
     color: var(--ink);
+    box-shadow: var(--layer-shadow);
     flex-direction: column;
   }
   .ing-sheet.tall {
@@ -1598,10 +1599,11 @@
   .keys {
     width: min(26rem, calc(100% - 2 * var(--gutter)));
     padding: var(--space-5);
-    border: 0;
-    border-top: 3px solid var(--ink);
+    border: var(--themed-layer-edge, 0);
+    border-top: calc(var(--line) * 3) solid var(--ink);
     background: var(--ticket);
     color: var(--ink);
+    box-shadow: var(--layer-shadow);
   }
   /* The fallback is the token's own value, for a browser whose ::backdrop
      doesn't inherit custom properties. */
@@ -1610,7 +1612,7 @@
   }
   .keys h2 {
     padding-bottom: var(--space-2);
-    border-bottom: 3px solid var(--ink);
+    border-bottom: calc(var(--line) * 3) solid var(--ink);
   }
   .keys dl {
     margin: var(--space-2) 0 var(--space-4);
@@ -1621,7 +1623,7 @@
     gap: var(--space-3);
     align-items: baseline;
     padding: var(--space-2) 0;
-    border-bottom: 1.5px dashed var(--ticket-press);
+    border-bottom: calc(var(--line) * 1.5) dashed var(--ticket-press);
   }
   .keys dd {
     margin: 0;
@@ -1630,7 +1632,7 @@
     display: inline-block;
     min-width: 1.75rem;
     padding: 1px var(--space-1);
-    border: 1.5px solid var(--ink-3);
+    border: max(var(--line) * 1.5, 1px) solid var(--ink-3);
     border-radius: min(var(--radius), 4px); /* a keycap, even where the theme rounds */
     font-family: inherit;
     font-size: var(--text-sm);
@@ -1677,7 +1679,7 @@
     align-items: center;
     min-height: 2.25rem;
     padding-bottom: var(--space-2);
-    border-bottom: 3px solid var(--ink);
+    border-bottom: calc(var(--line) * 3) solid var(--ink);
   }
   .sheet-title .as-written {
     display: inline-flex;
@@ -1734,13 +1736,13 @@
     gap: var(--space-2);
     flex: none;
     padding: var(--space-3) var(--gutter) calc(var(--space-3) + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--perf);
+    border-top: var(--line) solid var(--perf);
   }
   .ing-sheet::backdrop {
     background: var(--scrim, rgb(20 24 28 / 0.4));
   }
   .ing-sheet[open] {
-    animation: rise 200ms var(--ease-out);
+    animation: rise var(--op-duration, 200ms) var(--ease-out);
   }
   @keyframes rise {
     from {
@@ -1789,7 +1791,7 @@
     margin-bottom: var(--space-4);
     padding: var(--space-3) var(--space-4);
     background: var(--ticket);
-    border-top: 3px solid var(--ink);
+    border-top: calc(var(--line) * 3) solid var(--ink);
     font-weight: 600;
   }
   .missing {

@@ -252,7 +252,7 @@
     text-align: left;
   }
   .rest {
-    border-top: 1.5px dashed var(--ticket-press);
+    border-top: calc(var(--line) * 1.5) dashed var(--ticket-press);
   }
   .rest summary {
     display: flex;
@@ -270,7 +270,7 @@
   }
   .rest summary :global(svg) {
     flex: none;
-    transition: transform 200ms var(--ease-out);
+    transition: transform var(--op-duration, 200ms) var(--ease-out);
   }
   .rest[open] summary :global(svg) {
     transform: rotate(180deg);
@@ -290,7 +290,7 @@
     justify-content: space-between;
     gap: var(--space-2) var(--space-4);
     padding: var(--space-2) 0;
-    border-top: 1.5px dashed var(--ticket-press);
+    border-top: calc(var(--line) * 1.5) dashed var(--ticket-press);
   }
   .rest p {
     flex: 1 1 22rem;

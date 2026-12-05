@@ -61,7 +61,7 @@
     gap: var(--space-2);
     align-items: baseline;
     padding-bottom: var(--space-2);
-    border-bottom: 1.5px dashed var(--ticket-press);
+    border-bottom: calc(var(--line) * 1.5) dashed var(--ticket-press);
   }
   .steps .n {
     font-size: calc(var(--rem) * 1.375);

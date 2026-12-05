@@ -43,8 +43,8 @@
     display: flex;
     flex-wrap: wrap;
     margin: 0;
-    border-top: 3px solid var(--ink);
-    border-bottom: 1.5px dashed var(--perf);
+    border-top: calc(var(--line) * 3) solid var(--ink);
+    border-bottom: calc(var(--line) * 1.5) dashed var(--perf);
   }
   .facts > div {
     display: flex;

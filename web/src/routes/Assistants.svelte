@@ -249,7 +249,7 @@
   }
   .panel {
     background: var(--ticket);
-    border-top: 3px solid var(--ink);
+    border-top: calc(var(--line) * 3) solid var(--ink);
     padding: var(--space-4) var(--space-5) var(--space-5);
   }
   .conn {
@@ -266,7 +266,7 @@
     align-items: center;
     gap: var(--space-3);
     padding-bottom: var(--space-3);
-    border-bottom: 1.5px dashed var(--ticket-press);
+    border-bottom: calc(var(--line) * 1.5) dashed var(--ticket-press);
   }
   .k {
     font-size: var(--text-sm);
@@ -296,7 +296,7 @@
   .trouble dt:not(:first-child) {
     margin-top: var(--space-3);
     padding-top: var(--space-3);
-    border-top: 1.5px dashed var(--ticket-press);
+    border-top: calc(var(--line) * 1.5) dashed var(--ticket-press);
   }
   .trouble dd {
     margin: 0;
@@ -319,7 +319,7 @@
     min-height: var(--control);
     min-width: 12rem;
     padding: 0 calc(var(--space-3) + 24px) 0 var(--space-3);
-    border: 2px solid var(--ink);
+    border: max(var(--line) * 2, 1px) solid var(--ink);
     border-radius: var(--radius);
     background: var(--ticket);
     cursor: pointer;
@@ -366,7 +366,7 @@
     font-size: var(--title-m);
     font-weight: var(--weight-head);
     padding-bottom: var(--space-2);
-    border-bottom: 3px solid var(--ink);
+    border-bottom: calc(var(--line) * 3) solid var(--ink);
   }
   .ways {
     display: grid;
@@ -410,13 +410,13 @@
     top: 50%;
     margin-top: -10px;
     color: var(--ink-2);
-    transition: transform 200ms var(--ease-out);
+    transition: transform var(--op-duration, 200ms) var(--ease-out);
   }
   .way[open] summary :global(.chev) {
     transform: rotate(180deg);
   }
   .way[open] summary {
-    border-bottom: 1.5px dashed var(--perf);
+    border-bottom: calc(var(--line) * 1.5) dashed var(--perf);
   }
   .inner {
     display: grid;

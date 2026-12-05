@@ -84,7 +84,7 @@
   }
   .ghost {
     height: 76px;
-    border-top: 3px solid var(--ink);
+    border-top: calc(var(--line) * 3) solid var(--ink);
   }
   .missing {
     margin-top: var(--space-3);
@@ -110,7 +110,7 @@
     grid-template-columns: 5rem 1fr;
     gap: var(--space-3);
     padding: 6px 0;
-    border-top: 1px solid var(--ticket-press);
+    border-top: var(--line) solid var(--ticket-press);
     font-size: var(--ui);
     line-height: 1.35;
   }

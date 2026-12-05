@@ -110,7 +110,7 @@
 <style>
   .banner {
     background: var(--ticket);
-    border-top: 3px solid var(--ink);
+    border-top: calc(var(--line) * 3) solid var(--ink);
     padding: var(--space-4) var(--space-5) var(--space-5);
   }
   .head {
@@ -156,7 +156,7 @@
   .counts div {
     min-width: 4.5rem;
     padding-top: var(--space-2);
-    border-top: 3px solid var(--ink);
+    border-top: calc(var(--line) * 3) solid var(--ink);
   }
   .counts dt {
     color: var(--ink-3);
@@ -170,7 +170,7 @@
     gap: var(--space-2);
     margin-top: var(--space-4);
     padding-top: var(--space-4);
-    border-top: 1.5px dashed var(--perf);
+    border-top: calc(var(--line) * 1.5) dashed var(--perf);
   }
   .notes li {
     display: grid;
@@ -188,7 +188,7 @@
     gap: var(--space-3);
     margin-top: var(--space-4);
     padding-top: var(--space-4);
-    border-top: 1.5px dashed var(--perf);
+    border-top: calc(var(--line) * 1.5) dashed var(--perf);
   }
   .dup {
     display: flex;
