@@ -720,7 +720,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    min-height: 40px;
+    min-height: calc(var(--control) * 40 / 44);
     font-size: var(--ui);
     font-weight: 600;
     text-decoration: none;
@@ -734,7 +734,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    min-height: 40px;
+    min-height: calc(var(--control) * 40 / 44);
     margin-left: var(--space-3);
     padding-left: var(--space-4);
     border-left: 1.5px solid var(--perf);
@@ -795,7 +795,7 @@
     border-bottom: 2px solid var(--ink);
     background: none;
     font-size: var(--title-xl);
-    font-weight: 800;
+    font-weight: var(--weight-head);
     letter-spacing: -0.025em;
     line-height: 1.08;
     padding: var(--space-2) 0;
@@ -811,7 +811,7 @@
   }
   .field-error {
     color: var(--danger);
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-weight: 600;
     margin-top: var(--space-2);
   }
@@ -859,7 +859,7 @@
     border-bottom: 3px solid var(--ink);
   }
   .hint {
-    font-size: 0.8125rem;
+    font-size: var(--small);
     color: var(--ink-3);
   }
   .tag-hint {
@@ -893,25 +893,25 @@
     box-shadow: -8px 0 0 var(--ticket-press), 8px 0 0 var(--ticket-press);
   }
   .lines li.heading textarea {
-    font-weight: 800;
+    font-weight: var(--weight-head);
   }
   .parsed {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: 2px var(--space-2);
-    font-size: 0.8125rem;
+    font-size: var(--small);
     color: var(--ink-3);
     min-height: 1.5em;
   }
   .p-amt {
-    font-size: 1.0625rem;
+    font-size: var(--read);
     color: var(--ink);
   }
   .p-amt.none {
     font-stretch: 100%;
     font-weight: 500;
-    font-size: 0.8125rem;
+    font-size: var(--small);
     color: var(--ink-3);
   }
   .p-item {
@@ -948,7 +948,7 @@
     align-items: start;
   }
   .steps .n {
-    font-size: 1.375rem;
+    font-size: calc(var(--rem) * 1.375);
     padding-top: var(--space-2);
   }
   .steps .rm {
@@ -965,12 +965,12 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    min-height: 36px;
+    min-height: calc(var(--control) * 36 / 44);
     margin-bottom: var(--space-1);
     border: 0;
     background: none;
     padding: 0;
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-weight: 600;
     color: var(--ink-3);
   }
@@ -982,7 +982,7 @@
   }
   @media (pointer: coarse) {
     .timing-toggle {
-      min-height: 44px;
+      min-height: var(--control);
     }
   }
   .timing {
@@ -1002,7 +1002,7 @@
   }
   .tf input[type='number'] {
     width: 6.5rem;
-    min-height: 40px;
+    min-height: calc(var(--control) * 40 / 44);
     border: 0;
     border-bottom: 1.5px solid var(--field);
     background: transparent;
@@ -1013,7 +1013,7 @@
     border-bottom-color: var(--focus);
   }
   .tf select {
-    min-height: 40px;
+    min-height: calc(var(--control) * 40 / 44);
     font-size: max(16px, var(--ui));
     background: var(--ticket);
     border: 2px solid var(--ink);
@@ -1023,7 +1023,7 @@
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    min-height: 40px;
+    min-height: calc(var(--control) * 40 / 44);
     font-size: var(--ui);
     font-weight: 600;
   }
@@ -1035,7 +1035,7 @@
   .guess,
   .t-hint {
     flex: 1 0 100%;
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     color: var(--ink-2);
   }
   .tf-guess {
@@ -1056,7 +1056,7 @@
   .fill-all .link {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    min-height: var(--control);
     border: 0;
     background: none;
     padding: 0;
@@ -1076,7 +1076,7 @@
     border: 0;
     background: none;
     padding: 0 var(--space-2);
-    min-height: 44px;
+    min-height: var(--control);
     font-weight: 700;
     color: var(--red);
     text-decoration: underline;
@@ -1086,9 +1086,9 @@
     margin-top: var(--space-2);
     border: 0;
     background: none;
-    min-height: 40px;
+    min-height: calc(var(--control) * 40 / 44);
     padding: 0;
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-weight: 700;
     color: var(--red);
   }
@@ -1146,14 +1146,14 @@
     margin-bottom: var(--space-1);
   }
   .times label span {
-    font-size: 0.8125rem;
+    font-size: var(--small);
     font-weight: 600;
     color: var(--ink-2);
   }
   .times input {
     font-stretch: 62%;
     font-weight: 800;
-    font-size: 1.5rem;
+    font-size: calc(var(--rem) * 1.5);
   }
   .tags {
     display: flex;
@@ -1167,7 +1167,7 @@
     padding-left: var(--space-3);
     border: 2px solid var(--ink);
     border-radius: var(--radius);
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-weight: 700;
   }
   .tags button {
@@ -1186,12 +1186,12 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    min-height: 40px;
+    min-height: calc(var(--control) * 40 / 44);
     margin-top: var(--space-6);
     border: 0;
     background: none;
     padding: 0;
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-weight: 700;
     color: var(--ink-2);
   }

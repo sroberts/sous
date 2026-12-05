@@ -68,7 +68,7 @@
   }
   h2 {
     font-size: var(--title-l);
-    font-weight: 800;
+    font-weight: var(--weight-head);
   }
   p {
     margin-top: var(--space-2);
@@ -81,7 +81,7 @@
   }
   .person {
     width: 100%;
-    min-height: 52px;
+    min-height: calc(var(--control) * 52 / 44);
     text-align: left;
     border: 0;
     border-bottom: 1.5px dashed var(--perf);

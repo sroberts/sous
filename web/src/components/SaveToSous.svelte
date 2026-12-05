@@ -44,7 +44,7 @@
     max-width: 60ch;
   }
   .hint {
-    font-size: 0.8125rem;
+    font-size: var(--small);
     color: var(--ink-3);
   }
   .warn {
@@ -64,7 +64,7 @@
     border-bottom: 1.5px dashed var(--ticket-press);
   }
   .steps .n {
-    font-size: 1.375rem;
+    font-size: calc(var(--rem) * 1.375);
   }
   b {
     font-weight: 700;

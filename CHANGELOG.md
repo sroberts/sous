@@ -15,6 +15,11 @@ include breaking changes, and they're called out here.
   status bar and an offline installed app keep the theme too. A step
   running late takes the theme's warning colour, not its red, and every
   corner follows the theme's. Without Outpost it looks as it always has.
+- Under Outpost, Sous also takes its sizes from the theme: text, headings'
+  weight, spacing and the height of buttons and fields follow the theme's
+  type scale and density, so a compact theme makes Sous tighter on a desk.
+  On a touch screen buttons are never smaller than they were. Without
+  Outpost the sizes are unchanged.
 
 ### Changed
 - Warnings and errors are logged on stderr, the rest on stdout, still one

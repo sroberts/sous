@@ -240,7 +240,7 @@
   }
   h1 {
     font-size: var(--title-l);
-    font-weight: 800;
+    font-weight: var(--weight-head);
   }
   .lede {
     margin-top: var(--space-2);
@@ -269,12 +269,12 @@
     border-bottom: 1.5px dashed var(--ticket-press);
   }
   .k {
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-weight: 700;
     color: var(--ink-2);
   }
   .fact code {
-    font-size: 1rem;
+    font-size: var(--rem);
     background: none;
     padding: 0;
   }
@@ -316,7 +316,7 @@
      own chevron in place of the browser's. */
   .pick select {
     appearance: none;
-    min-height: 44px;
+    min-height: var(--control);
     min-width: 12rem;
     padding: 0 calc(var(--space-3) + 24px) 0 var(--space-3);
     border: 2px solid var(--ink);
@@ -336,7 +336,7 @@
   }
   .note {
     max-width: 62ch;
-    font-size: 0.9375rem;
+    font-size: var(--ui);
     color: var(--ink-2);
   }
   .text-btn {
@@ -353,9 +353,9 @@
   }
   .copy {
     background: var(--ticket);
-    min-height: 44px;
+    min-height: var(--control);
     padding: 0 var(--space-3);
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     white-space: nowrap;
   }
 
@@ -364,7 +364,7 @@
   }
   .setups h2 {
     font-size: var(--title-m);
-    font-weight: 800;
+    font-weight: var(--weight-head);
     padding-bottom: var(--space-2);
     border-bottom: 3px solid var(--ink);
   }
@@ -382,7 +382,7 @@
     flex-wrap: wrap;
     align-items: baseline;
     gap: var(--space-1) var(--space-3);
-    min-height: 56px;
+    min-height: calc(var(--control) * 56 / 44);
     padding: var(--space-3) calc(var(--space-5) + 28px) var(--space-3) var(--space-5);
     position: relative;
     cursor: pointer;
@@ -398,10 +398,10 @@
   }
   summary h3 {
     font-size: var(--ui);
-    font-weight: 800;
+    font-weight: var(--weight-head);
   }
   .what {
-    font-size: 0.9375rem;
+    font-size: var(--ui);
     color: var(--ink-2);
   }
   summary :global(.chev) {
@@ -427,7 +427,7 @@
     max-width: 62ch;
   }
   .hint {
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     color: var(--ink-3);
   }
   b {
@@ -454,7 +454,7 @@
   pre {
     margin: 0;
     font-family: var(--mono);
-    font-size: 0.8125rem;
+    font-size: var(--small);
     line-height: 1.5;
     white-space: pre;
     overflow-x: auto;

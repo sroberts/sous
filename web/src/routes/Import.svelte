@@ -277,7 +277,7 @@
   }
   h1 {
     font-size: var(--title-l);
-    font-weight: 800;
+    font-weight: var(--weight-head);
   }
   .lede {
     margin-top: var(--space-2);
@@ -305,7 +305,7 @@
   .row input {
     flex: 1;
     min-width: 0;
-    height: 44px;
+    height: var(--control);
     border: 0;
     border-bottom: 2px solid var(--ink);
     background: none;
@@ -320,12 +320,12 @@
   }
   .text-btn {
     justify-self: start;
-    min-height: 40px;
+    min-height: calc(var(--control) * 40 / 44);
     margin-top: var(--space-1);
     padding: 0;
     border: 0;
     background: none;
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-weight: 700;
     color: var(--ink-2);
     text-decoration: underline;
@@ -339,7 +339,7 @@
   }
   .field-error {
     color: var(--danger);
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-weight: 600;
   }
 
@@ -356,7 +356,7 @@
   }
   .url {
     color: var(--ink-3);
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     overflow-wrap: anywhere;
   }
   .url a {
@@ -431,7 +431,7 @@
   }
   .found-title {
     font-size: var(--title-m);
-    font-weight: 700;
+    font-weight: var(--weight-title);
     line-height: 1.2;
   }
 
@@ -441,7 +441,7 @@
   }
   .paste h2 {
     font-size: var(--title-m);
-    font-weight: 800;
+    font-weight: var(--weight-head);
   }
   .intro {
     margin-top: var(--space-2);

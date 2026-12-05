@@ -228,9 +228,9 @@
     flex: 1 0 100%;
   }
   .opts .btn {
-    min-height: 52px;
+    min-height: calc(var(--control) * 52 / 44);
     padding: 0 var(--space-5);
-    font-size: 1.0625rem;
+    font-size: var(--read);
   }
   .hint {
     font-size: var(--ui);
@@ -258,7 +258,7 @@
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    min-height: 44px;
+    min-height: var(--control);
     font-size: var(--ui);
     font-weight: 700;
     color: var(--ink-2);
@@ -301,10 +301,10 @@
     color: var(--danger);
   }
   .compact .btn {
-    min-height: 56px;
+    min-height: calc(var(--control) * 56 / 44);
   }
   .compact .opts .btn {
-    min-height: 64px;
-    font-size: 1.1875rem;
+    min-height: calc(var(--control) * 64 / 44);
+    font-size: calc(var(--rem) * 1.1875);
   }
 </style>

@@ -527,7 +527,7 @@
     font-weight: 700;
   }
   .courses .n {
-    font-size: 1.0625rem;
+    font-size: var(--read);
     color: var(--ink-3);
   }
   .courses a.on .n {
@@ -602,7 +602,7 @@
     padding-top: var(--space-1);
   }
   .big {
-    font-size: 2.75rem;
+    font-size: calc(var(--rem) * 2.75);
   }
   .big small,
   .time small {
@@ -614,14 +614,14 @@
     text-transform: uppercase;
   }
   .ing {
-    font-size: 0.9375rem;
+    font-size: var(--ui);
     color: var(--ink-2);
     text-transform: uppercase;
     letter-spacing: 0.02em;
   }
   .hang-title {
     font-size: var(--title-m);
-    font-weight: 700;
+    font-weight: var(--weight-title);
     line-height: 1.2;
     letter-spacing: -0.01em;
   }
@@ -629,7 +629,7 @@
     color: var(--ink-2);
   }
   .host {
-    font-size: 0.8125rem;
+    font-size: var(--small);
     color: var(--ink-3);
     /* A long domain is one unbreakable word; it mustn't widen a narrow card. */
     overflow: hidden;
@@ -643,7 +643,7 @@
     align-items: center;
     gap: var(--space-1);
     margin-left: auto;
-    min-height: 44px;
+    min-height: var(--control);
     padding: 0 var(--space-1);
     border: 0;
     background: none;
@@ -660,7 +660,7 @@
   }
   h1 {
     font-size: var(--title-l);
-    font-weight: 800;
+    font-weight: var(--weight-head);
   }
   .sub {
     color: var(--ink-2);
@@ -672,7 +672,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-2);
-    min-height: 40px;
+    min-height: calc(var(--control) * 40 / 44);
     padding: 0 var(--space-2) 0 var(--space-3);
     background: var(--ticket);
     border: 2px solid var(--field);
@@ -692,7 +692,7 @@
     padding-left: var(--space-2);
     border: 2px solid var(--ink);
     border-radius: var(--radius);
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-weight: 700;
   }
   .chip button {
@@ -723,7 +723,7 @@
   .clear {
     border: 0;
     background: none;
-    font-size: 0.8125rem;
+    font-size: var(--small);
     font-weight: 700;
     color: var(--ink-2);
     padding: var(--space-2);
@@ -780,8 +780,8 @@
     padding: var(--space-2) var(--space-3) var(--space-3);
   }
   .title {
-    font-size: 0.9375rem;
-    font-weight: 700;
+    font-size: var(--ui);
+    font-weight: var(--weight-title);
     line-height: 1.25;
     letter-spacing: -0.005em;
   }
@@ -802,13 +802,13 @@
     padding: var(--space-2) var(--space-3) var(--space-1);
   }
   .time {
-    font-size: 1.625rem;
+    font-size: calc(var(--rem) * 1.625);
   }
   .card.sel .time {
     color: var(--red);
   }
   .notime {
-    font-size: 0.8125rem;
+    font-size: var(--small);
     font-weight: 600;
     color: var(--ink-2);
     line-height: 1.2;
@@ -819,11 +819,11 @@
   }
   .foot .ing {
     margin-left: auto;
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     color: var(--ink-3);
   }
   .match {
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     padding: 2px 4px;
     border: 1.5px solid var(--ink-3);
     border-radius: calc(var(--radius) * 2 / 3);

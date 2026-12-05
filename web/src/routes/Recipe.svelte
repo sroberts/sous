@@ -943,14 +943,14 @@
   }
   .back kbd {
     min-width: 1.5rem;
-    font-size: 0.8125rem;
+    font-size: var(--small);
     line-height: 1.3;
   }
   .back {
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    min-height: 44px;
+    min-height: var(--control);
     font-size: var(--ui);
     font-weight: 600;
     text-decoration: none;
@@ -991,7 +991,7 @@
   }
   h1 {
     font-size: var(--title-xl);
-    font-weight: 800;
+    font-weight: var(--weight-head);
     line-height: 1.04;
     letter-spacing: -0.025em;
   }
@@ -1016,7 +1016,7 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    min-height: 44px;
+    min-height: var(--control);
     margin: -10px 0;
   }
   .src.bare {
@@ -1076,7 +1076,7 @@
   .desc-wrap.clipped .more {
     position: absolute;
     right: 0;
-    bottom: calc((1lh - 44px) / 2);
+    bottom: calc((1lh - var(--control)) / 2);
     margin: 0;
     padding: 0 0 0 var(--space-4);
     background: var(--ticket);
@@ -1092,7 +1092,7 @@
   /* A 44px target around a text-sized link: the extra height is taken back
      from the margins so the line sits where it did. */
   .more {
-    min-height: 44px;
+    min-height: var(--control);
     margin: calc(var(--space-1) - 10px) 0 -10px calc(var(--space-3) * -1);
     padding: 0 var(--space-3);
     border: 0;
@@ -1116,12 +1116,12 @@
     margin-top: var(--space-5);
   }
   .cook {
-    min-height: 52px;
+    min-height: calc(var(--control) * 52 / 44);
     padding: 0 var(--space-6);
-    font-size: 1.0625rem;
+    font-size: var(--read);
   }
   .acts .btn:not(.cook) {
-    min-height: 52px;
+    min-height: calc(var(--control) * 52 / 44);
   }
   .photo {
     align-self: start;
@@ -1171,7 +1171,7 @@
   .tab-cook {
     gap: 0;
     align-self: center;
-    min-height: 44px;
+    min-height: var(--control);
     margin-block: var(--space-1);
     margin-left: auto;
     visibility: hidden;
@@ -1184,7 +1184,7 @@
     justify-content: center;
     align-items: baseline;
     gap: var(--space-2);
-    min-height: 52px;
+    min-height: calc(var(--control) * 52 / 44);
     padding: var(--space-3) var(--space-1) 0;
     border: 0;
     border-bottom: 3px solid transparent;
@@ -1309,12 +1309,12 @@
     justify-content: center;
     align-items: center;
     gap: var(--space-1);
-    min-height: 44px;
+    min-height: var(--control);
     padding: var(--space-6) 0 var(--space-2);
     border: 0;
     border-bottom: 1px solid var(--perf);
     background: linear-gradient(to bottom, transparent, var(--ticket) 55%);
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-weight: 700;
     color: var(--ink-2);
   }
@@ -1362,7 +1362,7 @@
   }
   .col-cook .btn {
     flex: 1;
-    min-height: 48px;
+    min-height: calc(var(--control) * 48 / 44);
     opacity: 0;
     transition: opacity 160ms var(--ease-out);
   }
@@ -1382,11 +1382,11 @@
   }
   .as-written {
     margin-left: auto;
-    min-height: 44px;
+    min-height: var(--control);
     margin: calc(var(--space-2) * -1) 0;
     border: 0;
     background: none;
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-weight: 600;
     color: var(--ink-2);
     text-decoration: underline;
@@ -1402,8 +1402,8 @@
   /* A section opens on the heavy rule, at reading size. The first one sits
      straight under the panel's own rule, so it doesn't draw a second. */
   .sect {
-    font-size: 1.0625rem;
-    font-weight: 800;
+    font-size: var(--read);
+    font-weight: var(--weight-head);
     margin: var(--space-6) 0 0;
     padding: var(--space-2) 0 var(--space-1);
     border-top: 3px solid var(--ink);
@@ -1456,14 +1456,14 @@
   .ingredients[role='tabpanel'] .col-head + .group > .sect {
     display: flex;
     align-items: center;
-    min-height: calc(44px + 3px + var(--space-1));
+    min-height: calc(var(--control) + 3px + var(--space-1));
     margin-top: 0;
     padding-block: 3px 0;
     padding-right: 8rem;
     border-top: 3px solid var(--ink);
   }
   .amt {
-    font-size: 1.1875rem;
+    font-size: calc(var(--rem) * 1.1875);
     padding-top: 1px;
   }
   .note {
@@ -1480,7 +1480,7 @@
     border-bottom: 1.5px dashed var(--ticket-press);
   }
   .n {
-    font-size: 2rem;
+    font-size: calc(var(--rem) * 2);
   }
   .aside-h {
     margin-top: var(--space-7);
@@ -1497,7 +1497,7 @@
   }
   .notes.credit {
     color: var(--ink-3);
-    font-size: 0.9375rem;
+    font-size: var(--ui);
   }
   .notes.clamped {
     max-height: 2lh;
@@ -1540,11 +1540,11 @@
     margin: 0;
   }
   .nutrition .fig {
-    font-size: 1.625rem;
+    font-size: calc(var(--rem) * 1.625);
   }
   .nutrition .unit {
     margin-left: 3px;
-    font-size: 0.9375rem;
+    font-size: var(--ui);
     font-weight: 700;
   }
 
@@ -1569,7 +1569,7 @@
   }
   .peek-btn {
     width: 100%;
-    min-height: 52px;
+    min-height: calc(var(--control) * 52 / 44);
     gap: var(--space-2);
   }
   .ing-sheet {
@@ -1633,7 +1633,7 @@
     border: 1.5px solid var(--ink-3);
     border-radius: min(var(--radius), 4px); /* a keycap, even where the theme rounds */
     font-family: inherit;
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-weight: 700;
     line-height: 1.4;
     text-align: center;
@@ -1656,7 +1656,7 @@
     justify-content: center;
     align-items: center;
     width: 100%;
-    min-height: 44px;
+    min-height: var(--control);
     padding: 0;
     border: 0;
     background: none;
@@ -1751,7 +1751,7 @@
   .sheet-close,
   .sheet-cook {
     width: 100%;
-    min-height: 52px;
+    min-height: calc(var(--control) * 52 / 44);
   }
   /* Which step Cook from means, by its first words: the step itself may be
      under the sheet's top edge. */
@@ -1761,7 +1761,7 @@
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
-    font-size: 0.9375rem;
+    font-size: var(--ui);
     color: var(--ink-2);
   }
   .sheet-at .fig {
@@ -1777,7 +1777,7 @@
   }
   .colophon {
     margin-top: var(--space-7);
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     color: var(--ink-3);
   }
   .trashed {
@@ -1915,7 +1915,7 @@
     }
     .acts .mark {
       flex: none;
-      width: 52px;
+      width: calc(var(--control) * 52 / 44);
       padding: 0;
     }
     .mark-name {
@@ -1980,7 +1980,7 @@
     }
     .tab-cook {
       padding-inline: var(--space-3);
-      font-size: 0.9375rem;
+      font-size: var(--ui);
     }
   }
   /* The narrowest phones: Begin cooking and the marks close up to fit the
@@ -1991,7 +1991,7 @@
       gap: var(--space-2);
     }
     .acts .mark {
-      width: 44px;
+      width: var(--control);
     }
     .acts .cook {
       min-width: 0;
@@ -2024,14 +2024,14 @@
      either way up. Set on the row, so a step's 58ch measure grows with it. */
   @media (pointer: coarse) {
     .method li {
-      font-size: 1.1875rem;
+      font-size: calc(var(--rem) * 1.1875);
     }
     .method li p {
       line-height: 1.5;
     }
     .ingredients li,
     .ing-sheet li {
-      font-size: 1.1875rem;
+      font-size: calc(var(--rem) * 1.1875);
       line-height: 1.45;
     }
   }

@@ -71,13 +71,13 @@
   }
   h2 {
     font-size: var(--title-l);
-    font-weight: 800;
+    font-weight: var(--weight-head);
     line-height: 1.1;
   }
   .src {
     margin-top: var(--space-1);
     color: var(--ink-3);
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
   }
   .facts {
     margin-top: var(--space-4);
@@ -99,7 +99,7 @@
   }
   .acts .primary {
     flex: 1;
-    min-height: 48px;
+    min-height: calc(var(--control) * 48 / 44);
   }
   h3 {
     color: var(--ink-3);
@@ -111,11 +111,11 @@
     gap: var(--space-3);
     padding: 6px 0;
     border-top: 1px solid var(--ticket-press);
-    font-size: 0.9375rem;
+    font-size: var(--ui);
     line-height: 1.35;
   }
   .amt {
-    font-size: 1.0625rem;
+    font-size: var(--read);
     color: var(--ink-2);
   }
   .have,
@@ -126,6 +126,6 @@
   .more {
     margin-top: var(--space-2);
     color: var(--ink-3);
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
   }
 </style>

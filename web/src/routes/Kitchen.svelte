@@ -153,7 +153,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-1);
-    min-height: 44px;
+    min-height: var(--control);
     color: var(--ink-2);
     font-size: var(--ui);
     font-weight: 600;
@@ -164,7 +164,7 @@
   }
   h1 {
     font-size: var(--title-l);
-    font-weight: 800;
+    font-weight: var(--weight-head);
   }
   .lede {
     margin-top: var(--space-2);
@@ -227,16 +227,16 @@
     text-align: right;
     font-stretch: 62%;
     font-weight: 800;
-    font-size: 1.5rem;
+    font-size: calc(var(--rem) * 1.5);
     font-variant-numeric: tabular-nums;
   }
   .unit {
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-weight: 600;
     color: var(--ink-2);
   }
   input {
-    min-height: 44px;
+    min-height: var(--control);
     font-size: max(16px, var(--read));
     border: 0;
     border-bottom: 1.5px solid var(--field);
@@ -250,8 +250,8 @@
   .icon {
     display: inline-grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
+    width: var(--control);
+    height: var(--control);
     padding: 0;
     border: 0;
     border-radius: var(--radius);
@@ -267,7 +267,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    min-height: 44px;
+    min-height: var(--control);
     padding: 0;
     border: 0;
     background: none;

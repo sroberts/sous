@@ -126,7 +126,7 @@
   }
   h1 {
     font-size: var(--title-l);
-    font-weight: 800;
+    font-weight: var(--weight-head);
     letter-spacing: -0.015em;
   }
   h1 a {
@@ -163,7 +163,7 @@
   }
   .counts dd {
     margin: var(--space-1) 0 0;
-    font-size: 2.25rem;
+    font-size: calc(var(--rem) * 2.25);
   }
   .notes {
     display: grid;
@@ -206,7 +206,7 @@
     gap: var(--space-2);
   }
   .merge-note {
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     color: var(--ink-3);
     max-width: 75ch;
   }

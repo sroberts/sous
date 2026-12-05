@@ -60,7 +60,7 @@
   }
   h2 {
     font-size: var(--title-m);
-    font-weight: 800;
+    font-weight: var(--weight-head);
     padding-bottom: var(--space-2);
     border-bottom: 3px solid var(--ink);
   }
@@ -82,7 +82,7 @@
     flex-wrap: wrap;
     align-items: baseline;
     gap: var(--space-1) var(--space-3);
-    min-height: 56px;
+    min-height: calc(var(--control) * 56 / 44);
     padding: var(--space-3) calc(var(--space-5) + 28px) var(--space-3) var(--space-5);
     position: relative;
     cursor: pointer;
@@ -96,10 +96,10 @@
   }
   summary h3 {
     font-size: var(--ui);
-    font-weight: 800;
+    font-weight: var(--weight-head);
   }
   .what {
-    font-size: 0.9375rem;
+    font-size: var(--ui);
     color: var(--ink-2);
   }
   summary :global(.chev) {
@@ -129,7 +129,7 @@
   }
   .more {
     margin-top: var(--space-4);
-    font-size: 0.9375rem;
+    font-size: var(--ui);
     color: var(--ink-2);
   }
   .more a {
@@ -140,7 +140,7 @@
     cursor: grab;
   }
   .hint {
-    font-size: 0.8125rem;
+    font-size: var(--small);
     color: var(--ink-3);
   }
   .steps {
@@ -157,7 +157,7 @@
     border-bottom: 1.5px dashed var(--ticket-press);
   }
   .steps .n {
-    font-size: 1.375rem;
+    font-size: calc(var(--rem) * 1.375);
   }
   b {
     font-weight: 700;

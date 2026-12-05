@@ -466,8 +466,8 @@
   .icon-btn {
     display: inline-grid;
     place-items: center;
-    width: 52px;
-    height: 52px;
+    width: calc(var(--control) * 52 / 44);
+    height: calc(var(--control) * 52 / 44);
     border-radius: var(--radius);
     color: var(--ink);
   }
@@ -480,7 +480,7 @@
   }
   .name {
     font-size: var(--title-m);
-    font-weight: 800;
+    font-weight: var(--weight-head);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -490,10 +490,10 @@
     color: var(--ink-2);
   }
   .now {
-    font-size: 2.25rem;
+    font-size: calc(var(--rem) * 2.25);
   }
   .status {
-    font-size: 1.0625rem;
+    font-size: var(--read);
     font-weight: 700;
     color: var(--ink-2);
   }
@@ -503,7 +503,7 @@
     display: inline-flex;
     align-items: baseline;
     gap: var(--space-2);
-    min-height: 52px;
+    min-height: calc(var(--control) * 52 / 44);
     padding: 0 var(--space-3);
     border: 2px solid var(--ink);
     border-radius: var(--radius);
@@ -564,7 +564,7 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
-    min-height: 44px;
+    min-height: var(--control);
     padding: 0;
     border: 0;
     background: none;
@@ -604,7 +604,7 @@
     gap: var(--space-2);
   }
   .m-acts .btn {
-    min-height: 52px;
+    min-height: calc(var(--control) * 52 / 44);
   }
 
   /* The rail stays under the bar while the tickets scroll, as in cook mode. */
@@ -678,7 +678,7 @@
     padding-top: var(--space-2);
   }
   .big {
-    font-size: clamp(2.75rem, 2rem + 2vw, 3.5rem);
+    font-size: clamp(var(--rem) * 2.75, var(--rem) * 2 + 2vw, var(--rem) * 3.5);
     white-space: nowrap;
   }
   .live {
@@ -686,13 +686,13 @@
   }
   /* Read from across the counter: what to do about the time, not a caption. */
   .state {
-    font-size: 1.125rem;
+    font-size: calc(var(--rem) * 1.125);
     font-weight: 700;
     color: var(--ink-2);
     text-align: right;
   }
   .text {
-    font-size: clamp(1.5rem, 0.95rem + 1.5vw, 2.125rem);
+    font-size: clamp(var(--rem) * 1.5, var(--rem) * 0.95 + 1.5vw, var(--rem) * 2.125);
     font-weight: 500;
     line-height: 1.28;
     max-width: 36ch;
@@ -701,7 +701,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0 var(--space-3);
-    font-size: 1.0625rem;
+    font-size: var(--read);
     color: var(--ink-2);
   }
   .hands {
@@ -717,14 +717,14 @@
   }
   .acts .btn {
     flex: 1;
-    min-height: 72px;
-    font-size: 1.1875rem;
+    min-height: calc(var(--control) * 72 / 44);
+    font-size: calc(var(--rem) * 1.1875);
   }
   /* Before a step starts, Done steps back: quieter, and set apart from Start. */
   .acts .btn.already {
     flex: 0 1 auto;
     margin-left: var(--space-3);
-    font-size: 1.0625rem;
+    font-size: var(--read);
     color: var(--ink-2);
   }
   .acts .btn :global(svg) {
@@ -736,7 +736,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    min-height: 44px;
+    min-height: var(--control);
     padding: 0 var(--space-2);
     margin-left: calc(var(--space-2) * -1);
     border-radius: var(--radius);
@@ -801,12 +801,12 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 0.9375rem;
+    font-size: var(--ui);
     font-weight: 700;
     color: var(--ink-2);
   }
   .t-what {
-    font-size: 0.9375rem;
+    font-size: var(--ui);
     color: var(--ink-2);
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -825,7 +825,7 @@
     display: inline-flex;
     align-items: baseline;
     gap: 6px;
-    font-size: 2.25rem;
+    font-size: calc(var(--rem) * 2.25);
     color: var(--red);
   }
   .t-clock .fig {
@@ -833,11 +833,11 @@
   }
   /* A countdown says it's one, so 2:02 never reads as a time of day. */
   .t-unit {
-    font-size: 1rem;
+    font-size: var(--rem);
     font-weight: 700;
   }
   .btn.small {
-    min-height: 52px;
+    min-height: calc(var(--control) * 52 / 44);
   }
   .tick.done {
     background: var(--alarm);
@@ -860,8 +860,8 @@
     text-align: center;
   }
   .check {
-    width: 56px;
-    height: 56px;
+    width: calc(var(--control) * 56 / 44);
+    height: calc(var(--control) * 56 / 44);
     fill: none;
     stroke: var(--red);
     stroke-width: 5;
@@ -886,10 +886,10 @@
   }
   .end-title {
     font-size: var(--title-l);
-    font-weight: 800;
+    font-weight: var(--weight-head);
   }
   .end-fig {
-    font-size: 2.75rem;
+    font-size: calc(var(--rem) * 2.75);
   }
   .end-sub {
     color: var(--ink-3);
@@ -928,14 +928,14 @@
     border-bottom: 1.5px dashed var(--ticket-press);
   }
   .list .when {
-    font-size: 1.625rem;
+    font-size: calc(var(--rem) * 1.625);
   }
   .list li.quiet .what,
   .list li.quiet .when {
     color: var(--ink-3);
   }
   .what {
-    font-size: 1.0625rem;
+    font-size: var(--read);
   }
   .sub {
     color: var(--ink-2);
@@ -949,11 +949,11 @@
     display: flex;
     align-items: baseline;
     gap: var(--space-2);
-    min-height: 44px;
+    min-height: var(--control);
     cursor: pointer;
   }
   .done .count {
-    font-size: 1.375rem;
+    font-size: calc(var(--rem) * 1.375);
   }
   .done .what {
     color: var(--ink-2);
@@ -993,12 +993,12 @@
       gap: var(--space-1) var(--space-3);
     }
     .now {
-      font-size: 1.75rem;
+      font-size: calc(var(--rem) * 1.75);
     }
     .status {
       order: 4;
       flex: 1 0 100%;
-      padding-left: calc(52px + var(--space-3));
+      padding-left: calc(var(--control) * 52 / 44 + var(--space-3));
     }
     .hung {
       padding: 0 var(--space-2);
@@ -1007,7 +1007,7 @@
       padding: var(--space-4) var(--space-4) calc(var(--space-4) + var(--tear));
     }
     .acts .btn {
-      min-height: 64px;
+      min-height: calc(var(--control) * 64 / 44);
     }
     .missed {
       padding: var(--space-1) var(--space-4);
@@ -1022,7 +1022,7 @@
       grid-column: 2;
     }
     .list .when {
-      font-size: 1.375rem;
+      font-size: calc(var(--rem) * 1.375);
     }
   }
 </style>

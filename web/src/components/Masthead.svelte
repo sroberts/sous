@@ -249,7 +249,7 @@
     view-transition-name: masthead;
   }
   .mark {
-    font-size: 1.5rem;
+    font-size: calc(var(--rem) * 1.5);
     font-weight: 850;
     font-stretch: 112%;
     letter-spacing: -0.03em;
@@ -285,7 +285,7 @@
     width: min(440px, 34vw);
     min-width: 12rem;
     flex-shrink: 1;
-    height: 40px;
+    height: calc(var(--control) * 40 / 44);
     padding: 0 var(--space-3);
     border: 2px solid var(--ink);
     border-radius: var(--radius);
@@ -326,7 +326,7 @@
     gap: var(--space-2);
   }
   .add .btn {
-    min-height: 40px;
+    min-height: calc(var(--control) * 40 / 44);
   }
   .who {
     position: relative;
@@ -350,7 +350,7 @@
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    min-height: 40px;
+    min-height: calc(var(--control) * 40 / 44);
     border: 0;
     background: none;
     padding: 0 var(--space-1);
@@ -371,7 +371,7 @@
     border-radius: 50%;
     background: var(--ink);
     color: var(--ticket);
-    font-size: 1rem;
+    font-size: var(--rem);
   }
   .menu {
     position: absolute;
@@ -386,7 +386,7 @@
   .menu button,
   .menu a {
     width: 100%;
-    min-height: 44px;
+    min-height: var(--control);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -423,7 +423,7 @@
     right: auto;
   }
   .add-btn {
-    min-height: 40px;
+    min-height: calc(var(--control) * 40 / 44);
     padding: 0 var(--space-3);
   }
 

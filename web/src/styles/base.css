@@ -61,7 +61,7 @@ figure {
 h1,
 h2,
 h3 {
-  font-weight: 700;
+  font-weight: var(--weight-title);
   letter-spacing: -0.015em;
   text-wrap: balance;
   line-height: 1.15;
@@ -175,7 +175,7 @@ img {
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-height: 44px;
+  min-height: var(--control);
   padding: 0 var(--space-4);
   border: 2px solid var(--ink);
   border-radius: var(--radius);
