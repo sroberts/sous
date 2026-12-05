@@ -11,18 +11,23 @@ REST API, including `import_recipe`. Every change is attributed to a person:
 
 - **On its own:** `http://127.0.0.1:8080/mcp`, with an `X-Sous-Person:
   <username>` header naming who the agent acts for.
-- **Under Outpost:** connect on loopback (Outpost assigns the port; see
-  `outpost status sous`) with the same header. The gateway itself only lets
-  in people signed in with a browser, and `SOUS_REQUIRE_GATEWAY=true` closes
-  the loopback route too, so leave it unset if agents need MCP.
-- **Access tokens:** the gateway also accepts an Outpost access token
-  (`Authorization: Bearer opat_…`) and passes Sous the same signed identity as
-  a login. Scripts and the Siri Shortcut use this to reach Sous from outside.
-  MCP still connects on loopback, as above.
+- **Under Outpost:** connect through the gateway, at Sous's own address
+  (`https://<sous host>/mcp`, the address the Assistants page shows), with an
+  Outpost access token: `Authorization: Bearer opat_…`. Make one on the
+  Outpost machine with `outpost token create <username> --name <assistant>
+  --app sous`; the gateway passes Sous the same signed identity as a browser
+  login for that person. The token can do anything that person can do in
+  Sous, so revoke it (`outpost token revoke <id>`) when it's no longer used.
+  Scripts and the Siri Shortcut use the same tokens.
+- **No `X-Sous-Person` under Outpost:** behind the gateway the loopback
+  route is closed by default, because any process on the machine can reach
+  the port and name anyone. `SOUS_REQUIRE_GATEWAY=false` opens it again, for
+  a household that trusts everything running on the machine.
 
 Assistants that connect from their maker's cloud (ChatGPT, Claude on the web
 and phone) can't reach Sous: it's only on your tailnet, and they can't send
-the `X-Sous-Person` header. Use an assistant that runs on your own computer.
+the header that names who they act for. Use an assistant that runs on your
+own computer.
 
 The tools are listed in [`spec.md`](../spec.md) §9, and the meal-planning
 tools (`get_kitchen`, `update_kitchen`, `list_meals`, `get_meal`,

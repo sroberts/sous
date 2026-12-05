@@ -177,6 +177,7 @@ func run(args []string, getenv func(string) string, stdout io.Writer) int {
 	resolver := identity.NewResolver(identity.ResolverConfig{
 		Gateway:        cfg.Gateway(),
 		Issuer:         cfg.Issuer,
+		Service:        cfg.Service,
 		RequireGateway: cfg.RequireGateway,
 		JWKS:           jwks,
 		Directory:      svc,

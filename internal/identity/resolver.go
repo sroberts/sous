@@ -33,6 +33,8 @@ type ResolverConfig struct {
 	Gateway bool
 	// Issuer is OUTPOST_ISSUER; a token's iss must equal it.
 	Issuer string
+	// Service is OUTPOST_SERVICE; a token's svc must equal it.
+	Service string
 	// RequireGateway closes the direct route (SOUS_REQUIRE_GATEWAY).
 	RequireGateway bool
 	// JWKS supplies verification keys. Required when Gateway is true.
@@ -66,7 +68,7 @@ func NewResolver(cfg ResolverConfig) *Resolver {
 // Resolve establishes who is calling, in this order:
 //
 //  1. Gateway mode with X-Outpost-Identity present: verify it (EdDSA, iss,
-//     aud equal to the normalised r.Host, exp/iat within 30s skew). Failure
+//     svc equal to Service, aud present, exp/iat within 30s skew). Failure
 //     is 401 invalid_identity, never a downgrade; an unavailable JWKS is 503
 //     identity_unavailable. A token for SystemUsername is invalid_identity.
 //     On success, upsert the person when the cached name or email differs.
@@ -81,7 +83,7 @@ func (r *Resolver) Resolve(req *http.Request, via Via) (Caller, *Error) {
 	ctx := req.Context()
 	if r.cfg.Gateway {
 		if toks := req.Header.Values(HeaderIdentity); len(toks) > 0 {
-			p, err := r.gateway(ctx, toks, hostname(req.Host))
+			p, err := r.gateway(ctx, toks)
 			if err != nil {
 				return Caller{}, err
 			}
@@ -117,7 +119,7 @@ func (r *Resolver) Resolve(req *http.Request, via Via) (Caller, *Error) {
 	return Caller{Route: RouteNone, Via: via}, nil
 }
 
-func (r *Resolver) gateway(ctx context.Context, toks []string, host string) (*Person, *Error) {
+func (r *Resolver) gateway(ctx context.Context, toks []string) (*Person, *Error) {
 	if len(toks) != 1 {
 		return nil, &Error{http.StatusUnauthorized, CodeInvalidIdentity, "more than one identity token"}
 	}
@@ -127,7 +129,7 @@ func (r *Resolver) gateway(ctx context.Context, toks []string, host string) (*Pe
 		}
 		return r.cfg.JWKS.Key(ctx, kid)
 	}
-	c, err := verify(toks[0], key, r.cfg.Issuer, host, r.cfg.Now())
+	c, err := verify(toks[0], key, r.cfg.Issuer, r.cfg.Service, r.cfg.Now())
 	if errors.Is(err, ErrJWKSUnavailable) {
 		return nil, &Error{http.StatusServiceUnavailable, CodeIdentityUnavailable, "cannot fetch the gateway's signing keys"}
 	}

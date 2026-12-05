@@ -82,7 +82,8 @@ well-known path, and nothing prompts.
 | Auth mode | `OUTPOST_AUTH` | unset | `gateway` turns on token verification (§5). Any other value → exit 1. |
 | Issuer | `OUTPOST_ISSUER` | none | Required when `OUTPOST_AUTH=gateway`. |
 | JWKS URL | `OUTPOST_JWKS_URL` | none | Required when `OUTPOST_AUTH=gateway`. |
-| Require gateway | `SOUS_REQUIRE_GATEWAY` | `false` | When `true` in gateway mode, requests without a valid identity token get 401 (§5). |
+| Service | `OUTPOST_SERVICE` | none | Required when `OUTPOST_AUTH=gateway`; a token's `svc` must equal it (§5). |
+| Require gateway | `SOUS_REQUIRE_GATEWAY` | `true` in gateway mode, else `false` | In gateway mode, requests without a valid identity token get 401 (§5). `false` reopens route 2 behind the gateway; `true` without gateway mode → exit 1. |
 | Log level | `SOUS_LOG_LEVEL` | `info` | `debug`, `info`, `warn`, `error`. |
 | Sample recipes | `SOUS_SAMPLES` | `true` | `false` skips adding the sample recipes (§3) on this start; it removes nothing. Any other value → exit 1. |
 | Outpost's models | `OUTPOST_AI_URL`, `OUTPOST_AI_TOKEN` | set by Outpost | Under Outpost, step graphs use the operator's models through Outpost (§16): `system1` labels, and `llm`, when Outpost gives it to Sous, drafts. The token is never logged. Unless `SOUS_OLLAMA_URL` is set. |
@@ -224,14 +225,19 @@ Sous by three routes, and identity is resolved per request in this order.
 **1. Through the Outpost login gateway.** The gateway strips any client-sent
 `X-Outpost-*` headers, then sets `X-Outpost-User`, `-Name`, `-Email`,
 `-Groups`, and `X-Outpost-Identity`. The last is an EdDSA-signed JWT, valid for
-60 seconds, with `aud` set to the app's host (`<name>.<domain>`).
+60 seconds, with `svc` set to the service's name and `aud` to the host the
+request came to.
 
 When `OUTPOST_AUTH=gateway`, Sous verifies `X-Outpost-Identity`:
 
 - signature against `OUTPOST_JWKS_URL`, by `kid`;
 - `iss` equals `OUTPOST_ISSUER`;
-- `aud` equals the request's host without the port (the gateway preserves the
-  browser's `Host`);
+- `svc` equals `OUTPOST_SERVICE`; a token with no `svc` is refused. The
+  gateway signs every service's tokens with the same keys, so this is what
+  stops a neighbour replaying a token minted for itself at Sous's port;
+- `aud` is present but not pinned: Sous can't know every host it is served at
+  (Tailscale renames a node whose name is taken), and `Host` is the caller's
+  to choose, so matching it proves nothing;
 - `exp` and `iat` within a 30-second clock-skew allowance.
 
 On success, identity comes **from the token's claims** (`sub`, `name`,
@@ -274,8 +280,11 @@ and tsnet run side by side, so a request may arrive with no identity token.
 Such a request may name a person with the `X-Sous-Person` header (agents,
 scripts) or the `sous_person` cookie (the UI's "who's cooking?" picker). This
 is **attribution, not authentication**: tailnet membership is the boundary
-(Outpost §10), and the household trusts itself. In gateway mode with
-`SOUS_REQUIRE_GATEWAY=true`, this route is closed and gets 401.
+(Outpost §10), and the household trusts itself. In gateway mode this route is
+closed by default and gets 401 `gateway_required`, since any process on the
+machine can reach the loopback port and name anyone; an agent uses an Outpost
+access token through the gateway instead. `SOUS_REQUIRE_GATEWAY=false` opens
+it again.
 
 **3. Nobody.** Reads are allowed. Writes get 401
 `{"error":{"code":"who_are_you"}}`, so every change has an author.
@@ -473,8 +482,8 @@ as the REST handlers. The basics expose:
 | `recent_changes` | `GET /v1/changes` |
 
 Agents get full read/write, as decided. Identity resolves exactly as in §5:
-through the gateway, or by `X-Sous-Person` configured in the agent's MCP
-client. Every write is logged with `via = mcp`. Soft delete plus the change log
+through the gateway (with an Outpost access token), or by `X-Sous-Person`
+configured in the agent's MCP client when Sous runs without the gateway. Every write is logged with `via = mcp`. Soft delete plus the change log
 make an agent's mistakes recoverable.
 
 The operator sets `mcp = true` in the manifest; `outpost.toml` declares it
@@ -730,7 +739,7 @@ are recorded with `via` `api`. It returns 200 with:
   is saved as "Recipe from <host>", with a warning.
 - `path` is the recipe's page in the web UI. `url` is that page as an absolute
   link through the gateway (the portal's scheme and the request's host, which
-  the identity token's `aud` has matched), else `null`.
+  the gateway preserves), else `null`.
 - `missing` and `warnings` are the report's.
 
 A **duplicate** (found as under Duplicates) saves nothing new: the existing
@@ -919,7 +928,8 @@ The page itself shows both setups; there is no settings area.
     phone is lost.
   - *On its own:* `X-Sous-Person: <username>`, with the trust model of §5 route
     2. Sous binds `127.0.0.1`, so the phone reaches it through `tailscale
-    serve` or a reverse proxy. `SOUS_REQUIRE_GATEWAY=true` closes this route.
+    serve` or a reverse proxy. Behind the gateway this route is closed unless
+    `SOUS_REQUIRE_GATEWAY=false`.
 
 A PWA `share_target` is not built, but the `url`, `text` and `title`
 parameters are what one would send.

@@ -42,7 +42,7 @@ func TestMeSource(t *testing.T) {
 	log := slog.New(slog.DiscardHandler)
 	svc := recipes.New(st, log)
 	res := identity.NewResolver(identity.ResolverConfig{
-		Gateway: true, Issuer: "https://outpost.test", Directory: svc,
+		Gateway: true, Issuer: "https://outpost.test", Service: "sous", Directory: svc,
 		JWKS: identity.NewJWKS(keys.URL, keys.Client()),
 	})
 	h := New(Deps{Service: svc, Resolver: res, Log: log, Version: "test", Auth: "gateway", Portal: "https://outpost.test"})
@@ -50,7 +50,7 @@ func TestMeSource(t *testing.T) {
 	header, _ := json.Marshal(map[string]string{"alg": "EdDSA", "typ": "JWT", "kid": "k1"})
 	now := time.Now().Unix()
 	payload, _ := json.Marshal(map[string]any{
-		"iss": "https://outpost.test", "aud": "sous.test", "sub": "scott", "name": "Scott",
+		"iss": "https://outpost.test", "aud": "sous.test", "svc": "sous", "sub": "scott", "name": "Scott",
 		"groups": []string{}, "iat": now, "exp": now + 300,
 	})
 	signing := enc.EncodeToString(header) + "." + enc.EncodeToString(payload)

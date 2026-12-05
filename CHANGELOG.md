@@ -7,6 +7,20 @@ include breaking changes, and they're called out here.
 
 ## [Unreleased]
 
+### Security
+- Behind the Outpost gateway, Sous now checks that an identity token was
+  minted for Sous (its `svc` is `OUTPOST_SERVICE`, which Outpost sets),
+  rather than for whichever host the request named. Before, another service
+  on the same Outpost could replay a token it was given and act as that
+  person in Sous.
+- Behind the gateway, the tokenless `X-Sous-Person` header and
+  `sous_person` cookie are refused by default, since any process on the
+  machine can reach Sous's port and name anyone. Connect assistants through
+  the gateway with an Outpost access token instead (the Assistants page
+  shows how); `SOUS_REQUIRE_GATEWAY=false` restores the old behaviour.
+  **Upgrading:** an MCP client set up on loopback with `X-Sous-Person`
+  under Outpost stops working until it's moved to a token.
+
 ## [0.10.2] - 2026-12-03
 
 ### Fixed

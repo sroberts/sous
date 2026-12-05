@@ -22,9 +22,10 @@ Flags:
 Environment:
   SOUS_LOG_LEVEL        debug, info (default), warn or error
   OUTPOST_AUTH=gateway  take who is signed in from the Outpost login gateway;
-                        Outpost sets this, with OUTPOST_ISSUER and
-                        OUTPOST_JWKS_URL
-  SOUS_REQUIRE_GATEWAY  true refuses requests that skip the gateway
+                        Outpost sets this, with OUTPOST_ISSUER,
+                        OUTPOST_JWKS_URL and OUTPOST_SERVICE
+  SOUS_REQUIRE_GATEWAY  refuse requests that skip the gateway (default
+                        true under the gateway; false opens X-Sous-Person)
   SOUS_SAMPLES          false starts a new library empty, without the
                         sample recipes (default true)
 

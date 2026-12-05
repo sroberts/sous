@@ -21,6 +21,10 @@ your other apps. If your sign-in ends while a page is open, Sous says so and
 offers to sign you in again. A person's username in Outpost is their identity
 in Sous, so use the same one if you move a library over.
 
+Assistants and scripts come through the gateway too, with an Outpost access
+token (`outpost token create`); see [agents](agents.md). Requests that skip
+the gateway are refused unless you set `SOUS_REQUIRE_GATEWAY=false`.
+
 **Without the gateway**, Sous behaves as it does on its own: each device
 picks who's cooking.
 

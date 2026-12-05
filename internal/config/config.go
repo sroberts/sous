@@ -22,7 +22,8 @@ type Config struct {
 	Auth           string     // OUTPOST_AUTH: "" or "gateway"
 	Issuer         string     // OUTPOST_ISSUER; required in gateway mode
 	JWKSURL        string     // OUTPOST_JWKS_URL; required in gateway mode
-	RequireGateway bool       // SOUS_REQUIRE_GATEWAY
+	Service        string     // OUTPOST_SERVICE; required in gateway mode
+	RequireGateway bool       // SOUS_REQUIRE_GATEWAY; true by default in gateway mode
 	NoSamples      bool       // SOUS_SAMPLES=false: a new library starts empty
 	LogLevel       slog.Level // SOUS_LOG_LEVEL: debug, info (default), warn, error
 }
@@ -45,8 +46,9 @@ func (c Config) Gateway() bool { return c.Auth == "gateway" }
 // Outpost's (which its backups cover) never quietly loses or wins.
 // Positional arguments are an error. The storage directory is made absolute
 // and created with MkdirAll(0700). OUTPOST_AUTH other than unset or
-// "gateway" is an error; gateway mode requires OUTPOST_ISSUER and
-// OUTPOST_JWKS_URL. SOUS_REQUIRE_GATEWAY=true without gateway mode is an
+// "gateway" is an error; gateway mode requires OUTPOST_ISSUER,
+// OUTPOST_JWKS_URL and OUTPOST_SERVICE. SOUS_REQUIRE_GATEWAY defaults to
+// true in gateway mode and false otherwise; true without gateway mode is an
 // error. SOUS_SAMPLES is unset, "true" or "false". Every error message says
 // which setting is wrong.
 func Load(args []string, getenv func(string) string) (Config, error) {
@@ -119,12 +121,23 @@ func Load(args []string, getenv func(string) string) (Config, error) {
 		if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
 			return c, fmt.Errorf("OUTPOST_JWKS_URL: %q is not an http(s) URL", c.JWKSURL)
 		}
+		// The gateway signs every service's tokens with the same keys, so
+		// svc is what stops one minted for a neighbour being replayed here.
+		c.Service = getenv("OUTPOST_SERVICE")
+		if c.Service == "" {
+			return c, errors.New("OUTPOST_SERVICE is required when OUTPOST_AUTH=gateway")
+		}
 	default:
 		return c, fmt.Errorf("OUTPOST_AUTH: %q is not supported (leave it unset or use \"gateway\")", c.Auth)
 	}
 
+	// Behind the gateway the direct route is closed unless the operator
+	// opens it: anything on the machine can reach the loopback port and
+	// name whoever it likes in X-Sous-Person.
 	switch v := getenv("SOUS_REQUIRE_GATEWAY"); v {
-	case "", "false":
+	case "":
+		c.RequireGateway = c.Gateway()
+	case "false":
 	case "true":
 		c.RequireGateway = true
 	default:
