@@ -3,8 +3,8 @@ module github.com/sroberts/sous
 go 1.27
 
 require (
-	github.com/google/jsonschema-go v0.4.3
-	github.com/modelcontextprotocol/go-sdk v1.9.0
+	github.com/google/jsonschema-go v0.4.4
+	github.com/modelcontextprotocol/go-sdk v1.9.1
 	golang.org/x/net v0.63.0
 	modernc.org/sqlite v1.64.0
 )
