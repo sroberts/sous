@@ -7,6 +7,10 @@ include breaking changes, and they're called out here.
 
 ## [Unreleased]
 
+### Changed
+- The library's sidebar lists every tag, not just each recipe's first one,
+  and a recipe shows under each of its tags.
+
 ## [0.10.2] - 2026-12-03
 
 ### Fixed

@@ -66,9 +66,9 @@
     return [...counts].filter(([, n]) => n > 2).sort((a, b) => b[1] - a[1]).slice(0, 300).map(([i]) => i);
   });
 
-  // Courses are each recipe's first tag, the fullest first. Tags that differ
-  // only in case or a plural ("Side", "sides") are one course, named as most
-  // recipes spell it.
+  // The list holds every tag in the library, the fullest first. Tags that
+  // differ only in case or a plural ("Side", "sides") are one entry, named as
+  // most recipes spell it.
   const courseKey = (t) => {
     const k = t.trim().toLowerCase();
     return k.length > 3 && k.endsWith('s') && !k.endsWith('ss') ? k.slice(0, -1) : k;
@@ -80,21 +80,24 @@
   const courses = $derived.by(() => {
     const by = new Map();
     for (const r of shelf) {
-      const c = r.tags[0];
-      if (!c) continue;
-      const k = courseKey(c);
-      const e = by.get(k) ?? { n: 0, names: new Map() };
-      e.n++;
-      e.names.set(c, (e.names.get(c) ?? 0) + 1);
-      by.set(k, e);
+      const seen = new Set();
+      for (const c of r.tags) {
+        const k = courseKey(c);
+        if (!k || seen.has(k)) continue; // a recipe counts once per entry
+        seen.add(k);
+        const e = by.get(k) ?? { n: 0, names: new Map() };
+        e.n++;
+        e.names.set(c, (e.names.get(c) ?? 0) + 1);
+        by.set(k, e);
+      }
     }
     return [...by.values()]
       .map((e) => [[...e.names].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0], e.n])
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   });
 
-  // A course is a recipe's first tag, as the course list counts them.
-  const pool = $derived(shelf.filter((r) => !course || (!!r.tags[0] && courseKey(r.tags[0]) === courseKey(course))));
+  // A tag view lists the recipes carrying that tag, as the list counts them.
+  const pool = $derived(shelf.filter((r) => !course || r.tags.some((t) => courseKey(t) === courseKey(course))));
 
   const words = $derived(q.split(/\s+/).filter(Boolean));
 
@@ -317,7 +320,7 @@
 <svelte:window onkeydown={onkey} />
 
 <div class="library" class:wide>
-  <nav class="courses" aria-label="Courses">
+  <nav class="courses" aria-label="Tags">
     <a href="/{show ? `?show=${show}` : ''}" use:link class:on={!course} aria-current={!course ? 'true' : undefined}>
       <span>Everything</span><span class="fig n" class:none={!shelf.length}>{count(shelf.length)}</span>
     </a>
