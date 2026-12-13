@@ -7365,7 +7365,7 @@
             "items": {
               "type": "string"
             },
-            "description": "tag names in order; the first is shown as the course"
+            "description": "tag names in order; the library lists a recipe under each of its tags"
           },
           "images": {
             "type": [
@@ -7600,7 +7600,7 @@
             "items": {
               "type": "string"
             },
-            "description": "tag names in order; the first is shown as the course"
+            "description": "tag names in order; the library lists a recipe under each of its tags"
           },
           "images": {
             "type": [
