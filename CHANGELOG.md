@@ -30,6 +30,11 @@ include breaking changes, and they're called out here.
   Without Outpost nothing changes.
 
 ### Changed
+- The library's sidebar lists every tag, not just each recipe's first one,
+  and a recipe shows under each of its tags. Past twelve tags, a Filter
+  tags field narrows the list on a desk (Enter opens the first match,
+  arrows move through it, Escape clears it), and arriving on a tag scrolls
+  the list to it, on a desk and along the phone's strip.
 - Warnings and errors are logged on stderr, the rest on stdout, still one
   JSON object per line, so Outpost's logs mark trouble by its stream too.
 - Paths under `/.outpost/` that reach Sous answer 404 rather than the app.

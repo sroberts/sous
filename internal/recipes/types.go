@@ -26,7 +26,7 @@ type Recipe struct {
 	TotalMinutes  *int         `json:"total_minutes"`
 	TimeText      *string      `json:"time_text" jsonschema:"original time wording when it doesn't parse into minutes"`
 	NutritionText *string      `json:"nutrition_text"`
-	Tags          []string     `json:"tags" jsonschema:"tag names in order; the first is shown as the course"`
+	Tags          []string     `json:"tags" jsonschema:"tag names in order; the library lists a recipe under each of its tags"`
 	Images        []string     `json:"images" jsonschema:"image hashes; the first is the cover"`
 	Ingredients   []Ingredient `json:"ingredients"`
 	Steps         []Step       `json:"steps"`
@@ -179,7 +179,7 @@ type RecipeInput struct {
 	TotalMinutes  *int          `json:"total_minutes,omitempty"`
 	TimeText      *string       `json:"time_text,omitempty"`
 	NutritionText *string       `json:"nutrition_text,omitempty"`
-	Tags          []string      `json:"tags,omitempty" jsonschema:"tag names in order; the first is shown as the course"`
+	Tags          []string      `json:"tags,omitempty" jsonschema:"tag names in order; the library lists a recipe under each of its tags"`
 	Images        []string      `json:"images,omitempty" jsonschema:"hashes from image uploads; the first is the cover"`
 	Ingredients   []string      `json:"ingredients,omitempty" jsonschema:"raw ingredient lines; '# Heading' starts a section"`
 	Steps         []string      `json:"steps,omitempty" jsonschema:"raw step lines; '# Heading' starts a section"`

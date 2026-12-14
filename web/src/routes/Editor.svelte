@@ -689,7 +689,7 @@
           </ul>
           <input id="tag-input" list="all-tags" bind:value={tagDraft} placeholder="Add a tag" aria-describedby="tag-hint" onkeydown={(e) => e.key === 'Enter' && addTag(e)} />
           <datalist id="all-tags">{#each allTags as t}<option value={t}></option>{/each}</datalist>
-          <p class="hint tag-hint" id="tag-hint">The first tag is the recipe’s course in the library, like <em>Main</em> or <em>Dessert</em>.</p>
+          <p class="hint tag-hint" id="tag-hint">The library lists this recipe under each of its tags. Pick a suggested tag to keep one spelling; <em>Side</em> and <em>Sides</em> count as one.</p>
         </div>
 
         {#if id && !draft}

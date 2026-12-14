@@ -64,7 +64,7 @@ func register(s *sdk.Server, t *tools) {
 		Title: "Create a recipe",
 		Description: "Add a recipe. Only title is required. Ingredients and steps are lists of raw lines as a person would write them " +
 			"(\"2 tbsp olive oil, divided\"); Sous parses quantities and units itself. A line starting with # is a section heading " +
-			"(\"# For the sauce\") that groups the lines after it. The first tag is shown as the course. " +
+			"(\"# For the sauce\") that groups the lines after it. The library lists a recipe under each of its tags. " +
 			"servings is derived from yield_text. Returns the new recipe with its ID and version.",
 		Annotations: &sdk.ToolAnnotations{DestructiveHint: ptr(false), OpenWorldHint: closedWorld},
 	}, func(ctx context.Context, c identity.Caller, in recipes.RecipeInput) (recipes.Recipe, error) {
