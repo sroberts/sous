@@ -96,6 +96,114 @@
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   });
 
+  // A long list of tags gets a field to narrow it. The tag being shown stays
+  // in the list whatever the field holds, so the reader never loses it.
+  const FILTER_FROM = 12;
+  let tagFilter = $state('');
+  let tagNav = $state();
+  const wanted = $derived(tagFilter.trim());
+  // Tags that start with the words typed come first, then those with a word
+  // that does, then the rest; the fuller tag breaks a tie. So "in" finds
+  // Indian before Dinner.
+  const rank = (name, w) => {
+    const n = name.toLowerCase();
+    return n.startsWith(w) ? 0 : n.split(/[\s-]+/).some((x) => x.startsWith(w)) ? 1 : 2;
+  };
+  const matches = $derived.by(() => {
+    if (!wanted) return courses;
+    const w = wanted.toLowerCase();
+    return courses
+      .filter(([name]) => name.toLowerCase().includes(w))
+      .map((c) => [c, rank(c[0], w)])
+      .sort((a, b) => a[1] - b[1])
+      .map(([c]) => c);
+  });
+  const isOn = (name) => !!course && courseKey(course) === courseKey(name);
+  // While filtering, the tag being shown stays at the head of the list, apart
+  // from the matches, so the first match is always what Enter and Down reach.
+  const pinned = $derived(wanted && course ? courses.find(([name]) => isOn(name) && !matches.some(([m]) => m === name)) : null);
+  const listed = $derived(pinned ? [pinned, ...matches] : matches);
+  const tagHref = (name) => `/?${new URLSearchParams({ ...(show ? { show } : {}), course: name })}`;
+  // Choosing a tag empties the field, so the next look is at the whole list.
+  $effect(() => {
+    course;
+    untrack(() => (tagFilter = ''));
+  });
+  // In the field: Enter goes to the first match, Down steps into the list.
+  // In the list, Up and Down move between tags. Escape, in either, empties
+  // the field and puts focus back in it.
+  // Enter with nothing matched searches the recipes instead.
+  function tagKeys(e) {
+    const stops = [...tagNav.querySelectorAll('a, .link-btn')];
+    const at = stops.indexOf(document.activeElement);
+    const inField = e.target === filterInput;
+    const first = tagNav.querySelector('a[data-match], .link-btn');
+    const focus = (el) => {
+      if (!el) return;
+      el.focus({ preventScroll: true });
+      reveal(el, false);
+    };
+    if (e.key === 'Escape' && tagFilter) {
+      e.preventDefault();
+      tagFilter = '';
+      filterInput?.focus();
+    } else if (inField && e.key === 'Enter' && wanted) {
+      e.preventDefault();
+      matches.length ? go(tagHref(matches[0][0])) : searchRecipes();
+    } else if (e.key === 'ArrowDown' && (inField || at >= 0)) {
+      e.preventDefault();
+      focus(inField ? (wanted ? first : stops[1]) : stops[Math.min(at + 1, stops.length - 1)]);
+    } else if (e.key === 'ArrowUp' && at >= 0) {
+      e.preventDefault();
+      if (filterInput && (at <= 1 || stops[at] === first)) filterInput.focus();
+      else focus(stops[Math.max(at - 1, 0)]);
+    }
+  }
+  let filterInput = $state();
+  let scrolled = $state(false);
+  // Leaves the words in the masthead's search, with focus there to go on.
+  function searchRecipes() {
+    const q = wanted;
+    tagFilter = '';
+    go(`/?${new URLSearchParams({ ...(show ? { show } : {}), q })}`);
+    tick().then(() => document.querySelector('header input[type="search"]')?.focus());
+  }
+
+  // Scrolls the column, never the page, until a row clears the pinned head:
+  // centred when arriving on a tag, just enough when stepping with the keys.
+  function reveal(a, centre) {
+    const nav = tagNav;
+    const box = nav.getBoundingClientRect();
+    const headEl = nav.querySelector('.tag-head');
+    const head = headEl?.getBoundingClientRect();
+    // Below the head's fade too, once the column has scrolled to show one.
+    const fade = headEl && nav.scrollTop > 0 ? parseFloat(getComputedStyle(headEl, '::after').height) || 0 : 0;
+    const top = head && head.height < box.height ? head.bottom + fade : box.top;
+    const r = a.getBoundingClientRect();
+    const pad = 8;
+    if (r.top < top || r.bottom > box.bottom) {
+      nav.scrollTop += centre ? r.top + r.height / 2 - (top + box.bottom) / 2 : r.top < top ? r.top - top - pad : r.bottom - box.bottom + pad;
+    }
+    if (r.left < box.left || r.right > box.right) {
+      nav.scrollLeft += centre ? r.left + r.width / 2 - (box.left + box.right) / 2 : r.left < box.left ? r.left - box.left - pad : r.right - box.right + pad;
+    }
+  }
+
+  // Arriving on a tag (a link, Back, a reload) scrolls the list, not the
+  // page, until that tag is in view: down the column on a desk, along the
+  // strip on a phone.
+  $effect(() => {
+    course;
+    courses;
+    const nav = tagNav;
+    if (!nav) return;
+    tick().then(() => {
+      const a = nav.querySelector('a.on');
+      // Centred when it has to move, so the tags either side show too.
+      if (a && !a.closest('.tag-head')) reveal(a, true);
+    });
+  });
+
   // A tag view lists the recipes carrying that tag, as the list counts them.
   const pool = $derived(shelf.filter((r) => !course || r.tags.some((t) => courseKey(t) === courseKey(course))));
 
@@ -320,16 +428,32 @@
 <svelte:window onkeydown={onkey} />
 
 <div class="library" class:wide>
-  <nav class="courses" aria-label="Tags">
-    <a href="/{show ? `?show=${show}` : ''}" use:link class:on={!course} aria-current={!course ? 'true' : undefined}>
-      <span>Everything</span><span class="fig n" class:none={!shelf.length}>{count(shelf.length)}</span>
-    </a>
-    {#each courses as [name, n] (name)}
-      {@const on = !!course && courseKey(course) === courseKey(name)}
-      <a href="/?{new URLSearchParams({ ...(show ? { show } : {}), course: name })}" use:link class:on aria-current={on ? 'true' : undefined}>
-        <span>{name}</span><span class="fig n">{count(n)}</span>
+  <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+  <nav class="courses" class:scrolled aria-label="Tags" bind:this={tagNav} onkeydown={tagKeys} onscroll={() => (scrolled = tagNav.scrollTop > 0)}>
+    <div class="tag-head">
+      <a href="/{show ? `?show=${show}` : ''}" use:link class:on={!course} aria-current={!course ? 'true' : undefined}>
+        <span>Everything</span><span class="fig n" class:none={!shelf.length}>{count(shelf.length)}<span class="visually-hidden"> {shelf.length === 1 ? 'recipe' : 'recipes'}</span></span>
+      </a>
+      {#if courses.length > FILTER_FROM}
+        <label class="tag-filter">
+          <span class="visually-hidden">Filter tags</span>
+          <input type="text" bind:this={filterInput} bind:value={tagFilter} placeholder="Filter {courses.length} tags" autocomplete="off" spellcheck="false" />
+        </label>
+        <span class="visually-hidden" role="status">{wanted ? `${matches.length} ${matches.length === 1 ? 'tag' : 'tags'}` : ''}</span>
+      {/if}
+    </div>
+    {#each listed as [name, n] (name)}
+      {@const on = isOn(name)}
+      <a href={tagHref(name)} use:link class:on aria-current={on ? 'true' : undefined} data-match={wanted && name !== pinned?.[0] ? '' : undefined}>
+        <span>{name}</span><span class="fig n">{count(n)}<span class="visually-hidden"> {n === 1 ? 'recipe' : 'recipes'}</span></span>
       </a>
     {/each}
+    {#if wanted && !matches.some(([m]) => !isOn(m))}
+      <div class="no-tags">
+        <p>No {course ? 'other ' : ''}tag has “{wanted}”.</p>
+        <button type="button" class="link-btn" onclick={searchRecipes}>Search {course ? 'all ' : ''}recipes for “{wanted}”</button>
+      </div>
+    {/if}
   </nav>
 
   <main class="pass" aria-labelledby="lib-title">
@@ -501,17 +625,45 @@
     -webkit-tap-highlight-color: transparent;
   }
   .courses a {
+    /* Holds the hidden "recipes" inside the link, so on the phone strip it
+       scrolls with its chip rather than widening the page. */
+    position: relative;
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: var(--space-2);
-    padding: 6px var(--space-4) 6px var(--gutter);
+    /* Set in from the column's edges by the focus ring and its gap, which
+       the scrolling column would otherwise cut off; the text stays put. */
+    --ring: calc(var(--focus-w) + var(--focus-gap));
+    margin-inline: var(--ring);
+    padding: 6px calc(var(--space-4) - var(--ring)) 6px calc(var(--gutter) - var(--ring));
     font-size: var(--ui);
     font-weight: 500;
     color: var(--ink-2);
     text-decoration: none;
   }
-  .courses a:first-child {
+  /* Everything and the field stay at the top while the column scrolls. */
+  .tag-head {
+    position: sticky;
+    top: calc(-1 * var(--space-4));
+    z-index: 1;
+    margin-top: calc(-1 * var(--space-4));
+    /* A focus ring's width clear of the first row, so its ring shows whole. */
+    margin-bottom: calc(var(--focus-w) + var(--focus-gap));
+    padding-top: var(--space-4);
+    background: var(--pass);
+  }
+  /* Once the column scrolls, rows fade as they pass under the head instead
+     of being cut mid-letter. At rest nothing is under it, so no fade. */
+  .scrolled .tag-head::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: var(--space-4);
+    background: linear-gradient(var(--pass), transparent);
+    pointer-events: none;
+  }
+  .courses .tag-head a {
     font-weight: 700;
     color: var(--ink);
     margin-bottom: var(--space-2);
@@ -532,6 +684,41 @@
   .courses .n {
     font-size: var(--read);
     color: var(--ink-3);
+  }
+  /* Padding, not margin, under the field: the head's ground covers it, so
+     rows scrolling up pass under a gap rather than butting the field. */
+  .tag-filter {
+    display: block;
+    margin: 0 var(--space-4) 0 var(--gutter);
+    padding-bottom: var(--space-3);
+  }
+  .tag-filter input {
+    width: 100%;
+    min-height: calc(var(--control) * 36 / 44);
+    padding: 0 var(--space-2);
+    font-size: var(--ui);
+    background: var(--ticket);
+    border: max(var(--line) * 2, 1px) solid var(--field);
+    border-radius: var(--radius);
+  }
+  .no-tags {
+    padding: 6px var(--space-4) 6px var(--gutter);
+    font-size: var(--ui);
+    color: var(--ink-2);
+  }
+  .link-btn {
+    margin-top: var(--space-1);
+    padding: var(--space-1) 0;
+    border: 0;
+    background: none;
+    font-weight: 700;
+    text-align: left;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .link-btn:hover {
+    text-decoration-color: var(--red);
   }
   .courses a.on .n {
     color: var(--red);
@@ -719,7 +906,8 @@
   }
   /* iOS zooms the page into any field set under 16px when it takes focus. */
   @media (pointer: coarse) {
-    .using input {
+    .using input,
+    .tag-filter input {
       font-size: max(16px, var(--ui));
     }
   }
@@ -875,12 +1063,17 @@
       gap: var(--space-1);
       overflow-x: auto;
       max-height: none;
-      padding: var(--space-3) var(--gutter) 0;
+      /* Room under the chips for a focused chip's ring. */
+      padding: var(--space-3) var(--gutter) calc(var(--focus-w) + var(--focus-gap));
       border-right: 0;
       scrollbar-width: none;
     }
+    /* On the strip, Everything is simply the first chip. */
+    .tag-head {
+      display: contents;
+    }
     .courses a,
-    .courses a:first-child {
+    .courses .tag-head a {
       flex: none;
       margin: 0;
       padding: 6px 12px;
@@ -890,6 +1083,12 @@
     }
     .courses a.on {
       box-shadow: inset 0 -3px 0 var(--red);
+    }
+    /* The strip scrolls sideways to the tag in view; a field would only
+       push the first tickets down. */
+    .tag-filter,
+    .no-tags {
+      display: none;
     }
     .courses a:active {
       background: var(--ticket-press);
