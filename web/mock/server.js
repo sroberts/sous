@@ -395,6 +395,14 @@ function middleware(req, res, next) {
   if (path === '/__mock/session' && req.method === 'POST') {
     return session(req, res).catch((err) => fail(res, 400, 'invalid', err.message));
   }
+  // As the gateway, the frame (outpost-spec.md §18): the portal to link
+  // home to, and the sign-out to post.
+  if (outpost && path === '/.outpost/frame.json' && req.method === 'GET') {
+    db ??= load();
+    const p = db.people.get(outpost) ?? { username: outpost, name: '' };
+    res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });
+    return res.end(JSON.stringify({ portal: { name: 'Outpost', url: 'http://localhost:8443/' }, app: { name: 'sous', title: 'Sous' }, user: { username: p.username, name: p.name }, sign_out: { url: '/.outpost/logout', method: 'POST' } }));
+  }
   const api = path.startsWith('/v1/');
   if (!signedIn && (api || (req.method === 'GET' && (req.headers.accept || '').includes('text/html')))) {
     if (api && req.method !== 'GET') {

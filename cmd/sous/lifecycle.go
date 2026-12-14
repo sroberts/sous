@@ -46,7 +46,7 @@ func run(args []string, getenv func(string) string, stdout io.Writer) int {
 		return 0
 	}
 	level := new(slog.LevelVar)
-	log := newLogger(stdout, level)
+	log := newSplitLogger(stdout, os.Stderr, level)
 	if err != nil {
 		log.Error("invalid configuration", "error", err.Error())
 		return 1
@@ -177,6 +177,7 @@ func run(args []string, getenv func(string) string, stdout io.Writer) int {
 	resolver := identity.NewResolver(identity.ResolverConfig{
 		Gateway:        cfg.Gateway(),
 		Issuer:         cfg.Issuer,
+		Service:        cfg.Service,
 		RequireGateway: cfg.RequireGateway,
 		JWKS:           jwks,
 		Directory:      svc,

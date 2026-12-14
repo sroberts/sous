@@ -44,8 +44,9 @@
     padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5);
     background: var(--ink);
     color: var(--ticket);
-    border-radius: 3px;
-    animation: rise 320ms var(--ease-out);
+    border-radius: var(--radius);
+    box-shadow: var(--layer-shadow);
+    animation: rise var(--op-duration, 320ms) var(--ease-out);
   }
   p {
     flex: 1;

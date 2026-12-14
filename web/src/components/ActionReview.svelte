@@ -138,10 +138,10 @@
     gap: var(--space-3);
   }
   .looks {
-    min-height: 44px;
+    min-height: var(--control);
   }
   .fix {
-    min-height: 44px;
+    min-height: var(--control);
     padding: 0;
     border: 0;
     background: none;
@@ -155,7 +155,7 @@
     display: grid;
     gap: var(--space-3);
     padding-top: var(--space-2);
-    border-top: 1.5px dashed var(--perf);
+    border-top: calc(var(--line) * 1.5) dashed var(--perf);
   }
   .questions .fix {
     justify-self: start;

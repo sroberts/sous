@@ -228,9 +228,9 @@
     flex: 1 0 100%;
   }
   .opts .btn {
-    min-height: 52px;
+    min-height: calc(var(--control) * 52 / 44);
     padding: 0 var(--space-5);
-    font-size: 1.0625rem;
+    font-size: var(--read);
   }
   .hint {
     font-size: var(--ui);
@@ -252,13 +252,13 @@
     text-align: left;
   }
   .rest {
-    border-top: 1.5px dashed var(--ticket-press);
+    border-top: calc(var(--line) * 1.5) dashed var(--ticket-press);
   }
   .rest summary {
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    min-height: 44px;
+    min-height: var(--control);
     font-size: var(--ui);
     font-weight: 700;
     color: var(--ink-2);
@@ -270,7 +270,7 @@
   }
   .rest summary :global(svg) {
     flex: none;
-    transition: transform 200ms var(--ease-out);
+    transition: transform var(--op-duration, 200ms) var(--ease-out);
   }
   .rest[open] summary :global(svg) {
     transform: rotate(180deg);
@@ -290,7 +290,7 @@
     justify-content: space-between;
     gap: var(--space-2) var(--space-4);
     padding: var(--space-2) 0;
-    border-top: 1.5px dashed var(--ticket-press);
+    border-top: calc(var(--line) * 1.5) dashed var(--ticket-press);
   }
   .rest p {
     flex: 1 1 22rem;
@@ -298,13 +298,13 @@
   }
   .problem {
     font-weight: 700;
-    color: var(--red);
+    color: var(--danger);
   }
   .compact .btn {
-    min-height: 56px;
+    min-height: calc(var(--control) * 56 / 44);
   }
   .compact .opts .btn {
-    min-height: 64px;
-    font-size: 1.1875rem;
+    min-height: calc(var(--control) * 64 / 44);
+    font-size: calc(var(--rem) * 1.1875);
   }
 </style>

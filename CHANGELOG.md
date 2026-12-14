@@ -7,9 +7,48 @@ include breaking changes, and they're called out here.
 
 ## [Unreleased]
 
+### Added
+- Under Outpost, Sous follows the theme picked for the Outpost portal:
+  its colours, fonts and corners, in light and dark. Errors and a finished
+  timer show in the theme's red, never its accent; the main button is
+  the theme's ink; tickets stay lighter than the counter; and the phone's
+  status bar and an offline installed app keep the theme too. A step
+  running late takes the theme's warning colour, not its red, and every
+  corner follows the theme's. Without Outpost it looks as it always has.
+- Under Outpost, Sous also takes its sizes from the theme: text, headings'
+  weight, spacing and the height of buttons and fields follow the theme's
+  type scale and density, so a compact theme makes Sous tighter on a desk.
+  On a touch screen buttons are never smaller than they were. Without
+  Outpost the sizes are unchanged.
+- Under Outpost, the masthead starts with a link back to the Outpost
+  portal, and the person menu has a Sign out that signs you out of
+  Outpost. Sous also follows the rest of the theme: the weight of its
+  lines, shadows on buttons and menus where the theme has them (a menu
+  stands off even in a flat theme), the dimming behind a dialog, the focus
+  ring, how fast things move, and the size and line of its icons. With
+  reduced motion asked for, the import's progress bar holds still.
+  Without Outpost nothing changes.
+
 ### Changed
 - The library's sidebar lists every tag, not just each recipe's first one,
   and a recipe shows under each of its tags.
+- Warnings and errors are logged on stderr, the rest on stdout, still one
+  JSON object per line, so Outpost's logs mark trouble by its stream too.
+- Paths under `/.outpost/` that reach Sous answer 404 rather than the app.
+
+### Security
+- Behind the Outpost gateway, Sous now checks that an identity token was
+  minted for Sous (its `svc` is `OUTPOST_SERVICE`, which Outpost sets),
+  rather than for whichever host the request named. Before, another service
+  on the same Outpost could replay a token it was given and act as that
+  person in Sous.
+- Behind the gateway, the tokenless `X-Sous-Person` header and
+  `sous_person` cookie are refused by default, since any process on the
+  machine can reach Sous's port and name anyone. Connect assistants through
+  the gateway with an Outpost access token instead (the Assistants page
+  shows how); `SOUS_REQUIRE_GATEWAY=false` restores the old behaviour.
+  **Upgrading:** an MCP client set up on loopback with `X-Sous-Person`
+  under Outpost stops working until it's moved to a token.
 
 ## [0.10.2] - 2026-12-03
 

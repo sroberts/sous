@@ -46,6 +46,7 @@ func generateKey(t *testing.T) signingKey {
 type identityClaims struct {
 	Iss    string   `json:"iss"`
 	Aud    string   `json:"aud"`
+	Svc    string   `json:"svc,omitempty"`
 	Sub    string   `json:"sub"`
 	Name   string   `json:"name,omitempty"`
 	Email  string   `json:"email,omitempty"`
@@ -108,8 +109,9 @@ func signRaw(priv ed25519.PrivateKey, header, payload any) string {
 }
 
 const (
-	testIssuer = "https://outpost.example"
-	testHost   = "sous.outpost.example"
+	testIssuer  = "https://outpost.example"
+	testHost    = "sous.outpost.example"
+	testService = "sous"
 )
 
 var t0 = time.Date(2026, 10, 28, 12, 0, 0, 0, time.UTC)
@@ -217,6 +219,7 @@ func newFixture(t *testing.T, mutate func(*ResolverConfig)) *fixture {
 	cfg := ResolverConfig{
 		Gateway:   true,
 		Issuer:    testIssuer,
+		Service:   testService,
 		JWKS:      f.jwks,
 		Directory: f.dir,
 		Now:       f.clk.Now,
@@ -231,7 +234,7 @@ func newFixture(t *testing.T, mutate func(*ResolverConfig)) *fixture {
 func (f *fixture) claims(sub string) identityClaims {
 	now := f.clk.Now()
 	return identityClaims{
-		Iss: testIssuer, Aud: testHost, Sub: sub, Name: "Ann Example", Email: "ann@example.com",
+		Iss: testIssuer, Aud: testHost, Svc: testService, Sub: sub, Name: "Ann Example", Email: "ann@example.com",
 		Groups: []string{"family"}, Iat: now.Unix(), Exp: now.Add(60 * time.Second).Unix(),
 	}
 }
@@ -311,7 +314,7 @@ func TestAudienceArray(t *testing.T) {
 	now := f.clk.Now()
 	tok := signRaw(f.key.Private,
 		map[string]string{"alg": "EdDSA", "typ": "JWT", "kid": f.key.ID},
-		map[string]any{"iss": testIssuer, "aud": []string{"other.example", testHost}, "sub": "ann",
+		map[string]any{"iss": testIssuer, "aud": []string{"other.example", testHost}, "svc": testService, "sub": "ann",
 			"iat": now.Unix(), "exp": now.Add(time.Minute).Unix()})
 	c, err := f.res.Resolve(request(testHost, map[string]string{HeaderIdentity: tok}), ViaAPI)
 	if err != nil || c.Username() != "ann" {
@@ -328,7 +331,7 @@ func TestInvalidTokens(t *testing.T) {
 	impostor := signingKey{ID: f.key.ID, Private: other.Private}
 	now := f.clk.Now()
 	header := map[string]string{"alg": "EdDSA", "typ": "JWT", "kid": f.key.ID}
-	payload := map[string]any{"iss": testIssuer, "aud": testHost, "sub": "ann",
+	payload := map[string]any{"iss": testIssuer, "aud": testHost, "svc": testService, "sub": "ann",
 		"iat": now.Unix(), "exp": now.Add(time.Minute).Unix()}
 	with := func(m map[string]any, k string, v any) map[string]any {
 		out := map[string]any{}
@@ -355,8 +358,6 @@ func TestInvalidTokens(t *testing.T) {
 		"bad signature":     f.token(t, impostor, f.claims("ann")),
 		"tampered payload":  parts[0] + "." + enc.EncodeToString([]byte(`{"iss":"`+testIssuer+`","aud":"`+testHost+`","sub":"root","iat":0,"exp":9999999999}`)) + "." + parts[2],
 		"wrong iss":         mod(func(c *identityClaims) { c.Iss = "https://evil.example" }),
-		"wrong aud":         mod(func(c *identityClaims) { c.Aud = "other.outpost.example" }),
-		"aud with port":     mod(func(c *identityClaims) { c.Aud = testHost + ":443" }),
 		"empty aud array":   signRaw(f.key.Private, header, with(payload, "aud", []string{})),
 		"aud number":        signRaw(f.key.Private, header, with(payload, "aud", 7)),
 		"expired":           mod(func(c *identityClaims) { c.Exp = now.Add(-31 * time.Second).Unix() }),
@@ -746,10 +747,6 @@ func TestAudienceMatchesNormalisedHost(t *testing.T) {
 			t.Errorf("host %q: %v", host, err)
 		}
 	}
-	// The gateway sets X-Forwarded-Host too, but Host is what counts.
-	r := request("evil.example", map[string]string{HeaderIdentity: tok, "X-Forwarded-Host": testHost})
-	_, err := f.res.Resolve(r, ViaAPI)
-	wantErr(t, err, http.StatusUnauthorized, CodeInvalidIdentity)
 }
 
 func TestNoJWKSConfigured(t *testing.T) {

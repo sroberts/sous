@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"io"
 	"log/slog"
 	"net/http"
@@ -11,6 +12,37 @@ import (
 
 func newLogger(w io.Writer, level slog.Leveler) *slog.Logger {
 	return slog.New(slog.NewJSONHandler(w, &slog.HandlerOptions{Level: level}))
+}
+
+// newSplitLogger writes JSON lines with records at warn and above on
+// trouble and the rest on out. Outpost marks which stream each line came on
+// (outpost-spec.md §7), so trouble stands out even where the level isn't
+// read.
+func newSplitLogger(out, trouble io.Writer, level slog.Leveler) *slog.Logger {
+	opts := &slog.HandlerOptions{Level: level}
+	return slog.New(splitHandler{out: slog.NewJSONHandler(out, opts), trouble: slog.NewJSONHandler(trouble, opts)})
+}
+
+// splitHandler sends each record to one of two handlers by its level.
+type splitHandler struct{ out, trouble slog.Handler }
+
+func (h splitHandler) Enabled(ctx context.Context, l slog.Level) bool {
+	return h.out.Enabled(ctx, l)
+}
+
+func (h splitHandler) Handle(ctx context.Context, r slog.Record) error {
+	if r.Level >= slog.LevelWarn {
+		return h.trouble.Handle(ctx, r)
+	}
+	return h.out.Handle(ctx, r)
+}
+
+func (h splitHandler) WithAttrs(attrs []slog.Attr) slog.Handler {
+	return splitHandler{out: h.out.WithAttrs(attrs), trouble: h.trouble.WithAttrs(attrs)}
+}
+
+func (h splitHandler) WithGroup(name string) slog.Handler {
+	return splitHandler{out: h.out.WithGroup(name), trouble: h.trouble.WithGroup(name)}
 }
 
 // recorder captures the status for the request log and the caller for its

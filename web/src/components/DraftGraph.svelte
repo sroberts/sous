@@ -96,18 +96,21 @@
   .draft {
     width: min(30rem, calc(100% - 2 * var(--gutter)));
     padding: var(--space-5);
-    border: 0;
-    border-top: 3px solid var(--ink);
+    border: var(--themed-layer-edge, 0);
+    border-top: calc(var(--line) * 3) solid var(--ink);
     background: var(--ticket);
     color: var(--ink);
+    box-shadow: var(--layer-shadow);
   }
+  /* The fallback is the token's own value, for a browser whose ::backdrop
+     doesn't inherit custom properties. */
   .draft::backdrop {
-    background: rgb(20 24 28 / 0.4);
+    background: var(--scrim, rgb(20 24 28 / 0.4));
   }
   h2 {
     padding-bottom: var(--space-2);
     margin-bottom: var(--space-3);
-    border-bottom: 3px solid var(--ink);
+    border-bottom: calc(var(--line) * 3) solid var(--ink);
   }
   p {
     margin: 0 0 var(--space-3);

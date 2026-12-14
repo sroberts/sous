@@ -40,14 +40,14 @@
     align-items: center;
     gap: var(--space-2);
     padding: var(--space-2) 0;
-    border-bottom: 1.5px dashed var(--ticket-press);
+    border-bottom: calc(var(--line) * 1.5) dashed var(--ticket-press);
   }
   .label {
     color: var(--ink-3);
     margin-right: var(--space-1);
   }
   .step {
-    min-width: 44px;
+    min-width: var(--control);
     padding: 0;
   }
   .step:disabled {
@@ -57,19 +57,19 @@
   output {
     min-width: 2.75rem;
     text-align: center;
-    font-size: 1.625rem;
+    font-size: calc(var(--rem) * 1.625);
   }
   /* Scaled, the figure is live: the amounts below aren't the recipe's. */
   output.scaled {
     color: var(--red);
   }
   .sys {
-    min-height: 44px;
+    min-height: var(--control);
     padding: 0 var(--space-2);
     border: 0;
-    border-bottom: 3px solid transparent;
+    border-bottom: calc(var(--line) * 3) solid transparent;
     background: none;
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-weight: 600;
     color: var(--ink-2);
   }
@@ -85,11 +85,11 @@
   }
   .reset {
     margin-left: auto;
-    min-height: 44px;
+    min-height: var(--control);
     border: 0;
     background: none;
     padding: 0;
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-weight: 600;
     color: var(--ink-2);
     text-decoration: underline;

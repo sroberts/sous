@@ -2,28 +2,31 @@
   // How to connect an AI assistant to the library over MCP (spec.md §9). The
   // address and the header that names who it acts for are filled in from
   // where this page was opened and who's cooking, so each set-up can be
-  // copied as it stands.
+  // copied as it stands (bar the access token, under Outpost).
   import { ChevronDown, Copy, Check } from '@lucide/svelte';
   import { onMount, tick } from 'svelte';
   import { session } from '../lib/session.svelte.js';
   import { link } from '../lib/router.svelte.js';
 
   const local = ['127.0.0.1', 'localhost', '[::1]', '::1'].includes(location.hostname);
-  // Under Outpost the gateway only lets in browser sign-ins, so assistants
-  // connect on loopback, on the machine running Sous (docs/agents.md).
-  const url = $derived(session.outpost ? 'http://127.0.0.1:<port>/mcp' : `${location.origin}/mcp`);
+  // Under Outpost an assistant comes through the gateway like a browser,
+  // with an Outpost access token in place of a sign-in. The loopback route
+  // is closed there, since anything on the machine could name anyone
+  // (docs/agents.md).
+  const url = `${location.origin}/mcp`;
+  const token = 'opat_…';
 
   // Who the assistant acts for: whoever's cooking, or anyone in the
   // household when Sous runs on its own.
   let chosen = $state(null);
   const username = $derived(session.outpost ? session.person?.username : (chosen ?? session.person?.username));
   const who = $derived(username ?? '<username>');
-  const header = $derived(`X-Sous-Person: ${who}`);
+  const header = $derived(session.outpost ? `Authorization: Bearer ${token}` : `X-Sous-Person: ${who}`);
   const personName = $derived(session.people.find((p) => p.username === username)?.name ?? session.person?.name ?? username);
 
   // mcp-remote refuses plain http except to localhost and 127.0.0.1 (not
-  // [::1]); the Outpost address is always 127.0.0.1.
-  const plainRemote = $derived(url.startsWith('http:') && !session.outpost && !['localhost', '127.0.0.1'].includes(location.hostname));
+  // [::1]).
+  const plainRemote = url.startsWith('http:') && !['localhost', '127.0.0.1'].includes(location.hostname);
 
   // Single-quoted for the shell, so a username from the Outpost login can't
   // expand or end the argument when the command is pasted.
@@ -37,13 +40,13 @@
   const claudeCode = $derived(`claude mcp add --transport http sous ${sh(url)} \\\n  --header ${sh(header)}`);
   const claudeDesktop = $derived(
     JSON.stringify(
-      { mcpServers: { sous: { command: 'npx', args: ['-y', 'mcp-remote', url, '--header', `X-Sous-Person:${who}`, ...(plainRemote ? ['--allow-http'] : [])] } } },
+      { mcpServers: { sous: { command: 'npx', args: ['-y', 'mcp-remote', url, '--header', session.outpost ? `Authorization:Bearer ${token}` : `X-Sous-Person:${who}`, ...(plainRemote ? ['--allow-http'] : [])] } } },
       null,
       2,
     ),
   );
   const crush = $derived(
-    JSON.stringify({ $schema: 'https://charm.land/crush.json', mcp: { sous: { type: 'http', url, headers: { 'X-Sous-Person': who } } } }, null, 2),
+    JSON.stringify({ $schema: 'https://charm.land/crush.json', mcp: { sous: { type: 'http', url, headers: session.outpost ? { Authorization: `Bearer ${token}` } : { 'X-Sous-Person': who } } } }, null, 2),
   );
 
   // Copy where the browser allows it (HTTPS or this machine); elsewhere,
@@ -134,7 +137,7 @@
     {/if}
     {#if session.outpost}
       <p class="note">
-        Under Outpost the login only lets in people with a browser, so an assistant connects on the machine running Sous. There, <code>outpost status sous</code> shows the port to use in place of <code>&lt;port&gt;</code>. If <code>SOUS_REQUIRE_GATEWAY</code> is set, this route is closed.
+        Under Outpost an assistant signs in with an access token. On the machine running Outpost, run <code>outpost token create {username ?? '<username>'} --name &lt;assistant&gt; --app sous</code> and put the token it prints in place of <code>{token}</code> in the set-up. The token can do anything you can in Sous, so revoke it with <code>outpost token revoke &lt;id&gt;</code> if you stop using the assistant.
       </p>
     {:else if local}
       <p class="note strong">These set-ups only work on this machine. For an assistant on another computer, open Sous at its tailnet address and copy them from there.</p>
@@ -195,11 +198,11 @@
           <p>Once it’s set up, ask the assistant something only Sous knows, like <q>What’s on my want-to-cook list in Sous?</q> It should answer from the library and name the recipes{username ? ` ${personName} has marked` : ''}.</p>
           <dl class="trouble">
             <dt>It says Sous failed, or won’t connect</dt>
-            <dd>The assistant’s computer can’t reach the address. Open {session.outpost ? 'Sous on that machine' : 'this page'} in a browser there{session.outpost ? '; under Outpost, also check the port and that SOUS_REQUIRE_GATEWAY isn’t set' : ', and check the computer is on your tailnet'}.</dd>
+            <dd>The assistant’s computer can’t reach the address. Open this page in a browser there, and check the computer is on your tailnet.</dd>
             <dt>It asks you to sign in or authenticate</dt>
-            <dd>The name in the header isn’t anyone in the household. Copy the set-up again from here.</dd>
+            <dd>{session.outpost ? 'The token is missing, mistyped or revoked. Make a new one with outpost token create and paste it in again.' : 'The name in the header isn’t anyone in the household. Copy the set-up again from here.'}</dd>
             <dt>It reads recipes but can’t save</dt>
-            <dd>The header is missing, so it’s connected as nobody. Check the set-up has the <code>X-Sous-Person</code> line.</dd>
+            <dd>The header is missing, so it’s connected as nobody. Check the set-up has the <code>{session.outpost ? 'Authorization' : 'X-Sous-Person'}</code> line.</dd>
             <dt>Nothing changes after editing a config file</dt>
             <dd>Quit the assistant fully and open it again; most only read their config at start.</dd>
           </dl>
@@ -237,7 +240,7 @@
         <div class="inner">
           <p>ChatGPT connects to MCP servers from OpenAI’s servers, over the public internet, and can’t send the header that says who it acts for. Sous is only on your tailnet, so ChatGPT can’t reach it. The same goes for Claude on the web and on your phone.</p>
           {#if session.outpost}
-            <p>Outpost’s login only lets in people with a browser, so they can’t get through it either. Use an assistant on the machine running Sous instead.</p>
+            <p>An Outpost access token doesn’t change that: the gateway is on your tailnet too. Use an assistant on a computer on your tailnet instead.</p>
           {:else}
             <p>Putting Sous on the public internet to let them in would let anyone read and change the library, since Sous has no passwords yet. Use an assistant on your own computer instead.</p>
           {/if}
@@ -257,7 +260,7 @@
   }
   h1 {
     font-size: var(--title-l);
-    font-weight: 800;
+    font-weight: var(--weight-head);
   }
   .lede {
     margin-top: var(--space-2);
@@ -266,7 +269,7 @@
   }
   .panel {
     background: var(--ticket);
-    border-top: 3px solid var(--ink);
+    border-top: calc(var(--line) * 3) solid var(--ink);
     padding: var(--space-4) var(--space-5) var(--space-5);
   }
   .conn {
@@ -283,15 +286,15 @@
     align-items: center;
     gap: var(--space-3);
     padding-bottom: var(--space-3);
-    border-bottom: 1.5px dashed var(--ticket-press);
+    border-bottom: calc(var(--line) * 1.5) dashed var(--ticket-press);
   }
   .k {
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-weight: 700;
     color: var(--ink-2);
   }
   .fact code {
-    font-size: 1rem;
+    font-size: var(--rem);
     background: none;
     padding: 0;
   }
@@ -313,7 +316,7 @@
   .trouble dt:not(:first-child) {
     margin-top: var(--space-3);
     padding-top: var(--space-3);
-    border-top: 1.5px dashed var(--ticket-press);
+    border-top: calc(var(--line) * 1.5) dashed var(--ticket-press);
   }
   .trouble dd {
     margin: 0;
@@ -333,11 +336,11 @@
      own chevron in place of the browser's. */
   .pick select {
     appearance: none;
-    min-height: 44px;
+    min-height: var(--control);
     min-width: 12rem;
     padding: 0 calc(var(--space-3) + 24px) 0 var(--space-3);
-    border: 2px solid var(--ink);
-    border-radius: 3px;
+    border: max(var(--line) * 2, 1px) solid var(--ink);
+    border-radius: var(--radius);
     background: var(--ticket);
     cursor: pointer;
   }
@@ -353,7 +356,7 @@
   }
   .note {
     max-width: 62ch;
-    font-size: 0.9375rem;
+    font-size: var(--ui);
     color: var(--ink-2);
   }
   .text-btn {
@@ -370,9 +373,9 @@
   }
   .copy {
     background: var(--ticket);
-    min-height: 44px;
+    min-height: var(--control);
     padding: 0 var(--space-3);
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     white-space: nowrap;
   }
 
@@ -381,9 +384,9 @@
   }
   .setups h2 {
     font-size: var(--title-m);
-    font-weight: 800;
+    font-weight: var(--weight-head);
     padding-bottom: var(--space-2);
-    border-bottom: 3px solid var(--ink);
+    border-bottom: calc(var(--line) * 3) solid var(--ink);
   }
   .ways {
     display: grid;
@@ -399,7 +402,7 @@
     flex-wrap: wrap;
     align-items: baseline;
     gap: var(--space-1) var(--space-3);
-    min-height: 56px;
+    min-height: calc(var(--control) * 56 / 44);
     padding: var(--space-3) calc(var(--space-5) + 28px) var(--space-3) var(--space-5);
     position: relative;
     cursor: pointer;
@@ -415,10 +418,10 @@
   }
   summary h3 {
     font-size: var(--ui);
-    font-weight: 800;
+    font-weight: var(--weight-head);
   }
   .what {
-    font-size: 0.9375rem;
+    font-size: var(--ui);
     color: var(--ink-2);
   }
   summary :global(.chev) {
@@ -427,13 +430,13 @@
     top: 50%;
     margin-top: -10px;
     color: var(--ink-2);
-    transition: transform 200ms var(--ease-out);
+    transition: transform var(--op-duration, 200ms) var(--ease-out);
   }
   .way[open] summary :global(.chev) {
     transform: rotate(180deg);
   }
   .way[open] summary {
-    border-bottom: 1.5px dashed var(--perf);
+    border-bottom: calc(var(--line) * 1.5) dashed var(--perf);
   }
   .inner {
     display: grid;
@@ -444,7 +447,7 @@
     max-width: 62ch;
   }
   .hint {
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     color: var(--ink-3);
   }
   b {
@@ -456,7 +459,7 @@
     overflow-wrap: anywhere;
     background: var(--ticket-press);
     padding: 1px 4px;
-    border-radius: 2px;
+    border-radius: calc(var(--radius) * 2 / 3);
   }
   /* A set-up is copied as it stands, so it's set as code: the one place
      Sous uses a monospace. */
@@ -470,8 +473,8 @@
   }
   pre {
     margin: 0;
-    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-    font-size: 0.8125rem;
+    font-family: var(--mono);
+    font-size: var(--small);
     line-height: 1.5;
     white-space: pre;
     overflow-x: auto;

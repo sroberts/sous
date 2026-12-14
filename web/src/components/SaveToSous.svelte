@@ -44,7 +44,7 @@
     max-width: 60ch;
   }
   .hint {
-    font-size: 0.8125rem;
+    font-size: var(--small);
     color: var(--ink-3);
   }
   .warn {
@@ -61,10 +61,10 @@
     gap: var(--space-2);
     align-items: baseline;
     padding-bottom: var(--space-2);
-    border-bottom: 1.5px dashed var(--ticket-press);
+    border-bottom: calc(var(--line) * 1.5) dashed var(--ticket-press);
   }
   .steps .n {
-    font-size: 1.375rem;
+    font-size: calc(var(--rem) * 1.375);
   }
   b {
     font-weight: 700;
@@ -75,6 +75,6 @@
     overflow-wrap: anywhere;
     background: var(--ticket-press);
     padding: 1px 4px;
-    border-radius: 2px;
+    border-radius: calc(var(--radius) * 2 / 3);
   }
 </style>

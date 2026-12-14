@@ -277,7 +277,7 @@
   }
   h1 {
     font-size: var(--title-l);
-    font-weight: 800;
+    font-weight: var(--weight-head);
   }
   .lede {
     margin-top: var(--space-2);
@@ -286,7 +286,7 @@
   }
   .panel {
     background: var(--ticket);
-    border-top: 3px solid var(--ink);
+    border-top: calc(var(--line) * 3) solid var(--ink);
     padding: var(--space-4) var(--space-5) var(--space-5);
   }
   .fetch {
@@ -305,25 +305,27 @@
   .row input {
     flex: 1;
     min-width: 0;
-    height: 44px;
+    height: var(--control);
     border: 0;
-    border-bottom: 2px solid var(--ink);
+    border-bottom: max(var(--line) * 2, 1px) solid var(--ink);
     background: none;
     font-size: var(--read);
     outline: none;
   }
-  .row input:focus,
+  .row input:focus {
+    border-bottom-color: var(--focus);
+  }
   .row input[aria-invalid='true'] {
-    border-bottom-color: var(--red);
+    border-bottom-color: var(--danger);
   }
   .text-btn {
     justify-self: start;
-    min-height: 40px;
+    min-height: calc(var(--control) * 40 / 44);
     margin-top: var(--space-1);
     padding: 0;
     border: 0;
     background: none;
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-weight: 700;
     color: var(--ink-2);
     text-decoration: underline;
@@ -336,8 +338,8 @@
     text-decoration-color: var(--red);
   }
   .field-error {
-    color: var(--red);
-    font-size: 0.875rem;
+    color: var(--danger);
+    font-size: var(--text-sm);
     font-weight: 600;
   }
 
@@ -354,7 +356,7 @@
   }
   .url {
     color: var(--ink-3);
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     overflow-wrap: anywhere;
   }
   .url a {
@@ -379,6 +381,14 @@
     }
     to {
       transform: translateX(340%);
+    }
+  }
+  /* A loop the theme's durations can't reach: under reduced motion the
+     bar holds still across the track rather than sliding. */
+  @media (prefers-reduced-motion: reduce) {
+    .progress span {
+      width: 100%;
+      animation: none;
     }
   }
   .slow {
@@ -419,7 +429,7 @@
   .found .label {
     color: var(--ink-3);
     padding-bottom: var(--space-1);
-    border-bottom: 1.5px dashed var(--perf);
+    border-bottom: calc(var(--line) * 1.5) dashed var(--perf);
   }
   .found img {
     width: 100%;
@@ -429,7 +439,7 @@
   }
   .found-title {
     font-size: var(--title-m);
-    font-weight: 700;
+    font-weight: var(--weight-title);
     line-height: 1.2;
   }
 
@@ -439,7 +449,7 @@
   }
   .paste h2 {
     font-size: var(--title-m);
-    font-weight: 800;
+    font-weight: var(--weight-head);
   }
   .intro {
     margin-top: var(--space-2);
@@ -458,7 +468,7 @@
   .field textarea {
     width: 100%;
     border: 0;
-    border-bottom: 1.5px solid var(--field);
+    border-bottom: max(var(--line) * 1.5, 1px) solid var(--field);
     background: none;
     padding: var(--space-2) 0;
     outline: none;
@@ -470,9 +480,11 @@
     line-height: var(--read-lh);
   }
   .field input:focus,
-  .field textarea:focus,
+  .field textarea:focus {
+    border-bottom-color: var(--focus);
+  }
   .field textarea[aria-invalid='true'] {
-    border-bottom-color: var(--red);
+    border-bottom-color: var(--danger);
   }
   .paste .field-error {
     margin-top: var(--space-2);

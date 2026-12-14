@@ -176,7 +176,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-1);
-    min-height: 44px;
+    min-height: var(--control);
     color: var(--ink-2);
     font-size: var(--ui);
     font-weight: 600;
@@ -187,7 +187,7 @@
   }
   h1 {
     font-size: var(--title-l);
-    font-weight: 800;
+    font-weight: var(--weight-head);
   }
   .lede {
     margin-top: var(--space-2);
@@ -197,12 +197,12 @@
   .problem {
     margin-top: var(--space-4);
     font-weight: 700;
-    color: var(--red);
+    color: var(--danger);
   }
   .panel {
     margin-top: var(--space-5);
     background: var(--ticket);
-    border-top: 3px solid var(--ink);
+    border-top: calc(var(--line) * 3) solid var(--ink);
     padding: var(--space-4) var(--space-5) var(--space-5);
     display: grid;
     gap: var(--space-5);
@@ -211,7 +211,7 @@
     border: 0;
     margin: 0;
     padding: 0 0 var(--space-4);
-    border-bottom: 1.5px dashed var(--perf);
+    border-bottom: calc(var(--line) * 1.5) dashed var(--perf);
     display: grid;
     gap: var(--space-2);
   }
@@ -250,34 +250,34 @@
     text-align: right;
     font-stretch: 62%;
     font-weight: 800;
-    font-size: 1.5rem;
+    font-size: calc(var(--rem) * 1.5);
     font-variant-numeric: tabular-nums;
   }
   .unit {
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-weight: 600;
     color: var(--ink-2);
   }
   input {
-    min-height: 44px;
+    min-height: var(--control);
     font-size: max(16px, var(--read));
     border: 0;
-    border-bottom: 1.5px solid var(--field);
+    border-bottom: max(var(--line) * 1.5, 1px) solid var(--field);
     background: transparent;
     padding: var(--space-1) 0;
   }
   input:focus {
     outline: none;
-    border-bottom-color: var(--red);
+    border-bottom-color: var(--focus);
   }
   .icon {
     display: inline-grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
+    width: var(--control);
+    height: var(--control);
     padding: 0;
     border: 0;
-    border-radius: 3px;
+    border-radius: var(--radius);
     background: none;
     color: var(--ink-3);
   }
@@ -290,7 +290,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    min-height: 44px;
+    min-height: var(--control);
     padding: 0;
     border: 0;
     background: none;

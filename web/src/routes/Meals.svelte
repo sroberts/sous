@@ -172,7 +172,7 @@
   }
   h1 {
     font-size: var(--title-l);
-    font-weight: 800;
+    font-weight: var(--weight-head);
   }
   .lede {
     margin-top: var(--space-2);
@@ -181,7 +181,7 @@
   }
   .panel {
     background: var(--ticket);
-    border-top: 3px solid var(--ink);
+    border-top: calc(var(--line) * 3) solid var(--ink);
     padding: var(--space-4) var(--space-5) var(--space-5);
   }
   .new {
@@ -206,23 +206,23 @@
     color: var(--ink-3);
   }
   input {
-    min-height: 44px;
+    min-height: var(--control);
     font-size: max(16px, var(--read));
     border: 0;
-    border-bottom: 1.5px solid var(--field);
+    border-bottom: max(var(--line) * 1.5, 1px) solid var(--field);
     background: transparent;
     padding: var(--space-1) 0;
   }
   input:focus {
     outline: none;
-    border-bottom-color: var(--red);
+    border-bottom-color: var(--focus);
   }
   input[aria-invalid='true'] {
-    border-bottom-color: var(--red);
+    border-bottom-color: var(--danger);
   }
   .field-error {
-    color: var(--red);
-    font-size: 0.875rem;
+    color: var(--danger);
+    font-size: var(--text-sm);
     font-weight: 600;
   }
   .hint,
@@ -282,7 +282,7 @@
   .cook-it {
     align-self: center;
     margin-right: var(--space-4);
-    min-height: 52px;
+    min-height: calc(var(--control) * 52 / 44);
   }
   .list a:not(.btn) {
     flex: 1;
@@ -294,7 +294,7 @@
     align-items: baseline;
     padding: var(--space-3) var(--space-5);
     background: var(--ticket);
-    border-top: 3px solid var(--ticket);
+    border-top: calc(var(--line) * 3) solid var(--ticket);
     color: inherit;
     text-decoration: none;
   }
@@ -308,7 +308,7 @@
     align-self: center;
   }
   .when .fig {
-    font-size: 2.25rem;
+    font-size: calc(var(--rem) * 2.25);
   }
   .when .label {
     color: var(--ink-3);
@@ -316,7 +316,7 @@
   .t {
     grid-area: t;
     font-size: var(--title-m);
-    font-weight: 700;
+    font-weight: var(--weight-title);
   }
   .sub {
     grid-area: sub;

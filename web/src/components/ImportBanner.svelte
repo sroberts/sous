@@ -110,7 +110,7 @@
 <style>
   .banner {
     background: var(--ticket);
-    border-top: 3px solid var(--ink);
+    border-top: calc(var(--line) * 3) solid var(--ink);
     padding: var(--space-4) var(--space-5) var(--space-5);
   }
   .head {
@@ -126,7 +126,7 @@
   }
   h1 {
     font-size: var(--title-l);
-    font-weight: 800;
+    font-weight: var(--weight-head);
     letter-spacing: -0.015em;
   }
   h1 a {
@@ -156,21 +156,21 @@
   .counts div {
     min-width: 4.5rem;
     padding-top: var(--space-2);
-    border-top: 3px solid var(--ink);
+    border-top: calc(var(--line) * 3) solid var(--ink);
   }
   .counts dt {
     color: var(--ink-3);
   }
   .counts dd {
     margin: var(--space-1) 0 0;
-    font-size: 2.25rem;
+    font-size: calc(var(--rem) * 2.25);
   }
   .notes {
     display: grid;
     gap: var(--space-2);
     margin-top: var(--space-4);
     padding-top: var(--space-4);
-    border-top: 1.5px dashed var(--perf);
+    border-top: calc(var(--line) * 1.5) dashed var(--perf);
   }
   .notes li {
     display: grid;
@@ -188,7 +188,7 @@
     gap: var(--space-3);
     margin-top: var(--space-4);
     padding-top: var(--space-4);
-    border-top: 1.5px dashed var(--perf);
+    border-top: calc(var(--line) * 1.5) dashed var(--perf);
   }
   .dup {
     display: flex;
@@ -206,7 +206,7 @@
     gap: var(--space-2);
   }
   .merge-note {
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     color: var(--ink-3);
     max-width: 75ch;
   }

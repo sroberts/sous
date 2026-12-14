@@ -35,6 +35,7 @@ type tokenHeader struct {
 type claims struct {
 	Iss    string   `json:"iss"`
 	Aud    audience `json:"aud"`
+	Svc    string   `json:"svc"`
 	Sub    string   `json:"sub"`
 	Name   string   `json:"name"`
 	Email  string   `json:"email"`
@@ -67,7 +68,12 @@ type keyFunc func(kid string) (ed25519.PublicKey, error)
 
 // verify checks a compact EdDSA JWS from Outpost and returns its claims. The
 // signature is checked before the payload is even decoded.
-func verify(token string, key keyFunc, iss, aud string, now time.Time) (*claims, error) {
+//
+// svc is what binds the token to this service: the gateway signs every
+// service's tokens with the same keys. aud is the host the request came to,
+// which Sous can't know in advance (Tailscale renames a node whose name is
+// taken), so it is required but not pinned.
+func verify(token string, key keyFunc, iss, svc string, now time.Time) (*claims, error) {
 	parts := strings.Split(token, ".")
 	if len(parts) != 3 {
 		return nil, invalidf("want 3 segments, got %d", len(parts))
@@ -114,8 +120,14 @@ func verify(token string, key keyFunc, iss, aud string, now time.Time) (*claims,
 	if c.Iss != iss {
 		return nil, invalidf("iss %q", c.Iss)
 	}
-	if !slices.Contains(c.Aud, aud) {
-		return nil, invalidf("aud %q does not match host %q", []string(c.Aud), aud)
+	if c.Svc == "" {
+		return nil, invalidf("no svc")
+	}
+	if c.Svc != svc {
+		return nil, invalidf("svc %q is not this service", c.Svc)
+	}
+	if !slices.ContainsFunc(c.Aud, func(a string) bool { return a != "" }) {
+		return nil, invalidf("no aud")
 	}
 	if c.Sub == "" {
 		return nil, invalidf("no sub")

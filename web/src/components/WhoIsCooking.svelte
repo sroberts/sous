@@ -54,19 +54,22 @@
 <style>
   dialog {
     width: min(420px, calc(100vw - 32px));
-    border: 0;
-    border-top: 4px solid var(--ink);
+    border: var(--themed-layer-edge, 0);
+    border-top: calc(var(--line) * 4) solid var(--ink);
     border-radius: 0;
     background: var(--ticket);
     color: var(--ink);
+    box-shadow: var(--layer-shadow);
     padding: var(--space-6);
   }
+  /* A browser whose ::backdrop doesn't inherit custom properties takes the
+     fallback, which is the token's own value. */
   dialog::backdrop {
-    background: rgb(20 21 22 / 0.45);
+    background: var(--scrim-heavy, rgb(20 21 22 / 0.45));
   }
   h2 {
     font-size: var(--title-l);
-    font-weight: 800;
+    font-weight: var(--weight-head);
   }
   p {
     margin-top: var(--space-2);
@@ -75,14 +78,14 @@
   }
   ul {
     margin: var(--space-5) 0;
-    border-top: 3px solid var(--ink);
+    border-top: calc(var(--line) * 3) solid var(--ink);
   }
   .person {
     width: 100%;
-    min-height: 52px;
+    min-height: calc(var(--control) * 52 / 44);
     text-align: left;
     border: 0;
-    border-bottom: 1.5px dashed var(--perf);
+    border-bottom: calc(var(--line) * 1.5) dashed var(--perf);
     background: none;
     padding: 0 var(--space-2);
     font-size: var(--title-m);
@@ -104,17 +107,17 @@
     flex: 1;
     min-width: 0;
     border: 0;
-    border-bottom: 2px solid var(--ink);
+    border-bottom: max(var(--line) * 2, 1px) solid var(--ink);
     background: none;
     padding: var(--space-2) 0;
     font-size: var(--read);
     outline: none;
   }
   input:focus {
-    border-bottom-color: var(--red);
+    border-bottom-color: var(--focus);
   }
   .error {
-    color: var(--red);
+    color: var(--danger);
     font-weight: 600;
   }
   .cancel {

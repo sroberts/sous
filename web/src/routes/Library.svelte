@@ -491,7 +491,7 @@
     overflow-y: auto;
     scrollbar-width: thin;
     padding: var(--space-4) 0 var(--space-6);
-    border-right: 1px solid var(--perf);
+    border-right: var(--line) solid var(--perf);
   }
   /* Tickets and courses show their own press (:active), not the browser's
      grey flash. */
@@ -530,7 +530,7 @@
     font-weight: 700;
   }
   .courses .n {
-    font-size: 1.0625rem;
+    font-size: var(--read);
     color: var(--ink-3);
   }
   .courses a.on .n {
@@ -582,7 +582,7 @@
     padding: var(--space-4) var(--space-4) calc(var(--space-4) + var(--tear));
     text-decoration: none;
     transform-origin: top center;
-    transition: transform 240ms var(--ease-out);
+    transition: transform var(--op-duration, 240ms) var(--ease-out);
   }
   .hang:hover,
   .hang:active {
@@ -595,7 +595,7 @@
     width: 36px;
     height: 9px;
     margin-left: -18px;
-    border-radius: 0 0 3px 3px;
+    border-radius: 0 0 var(--radius) var(--radius);
     background: linear-gradient(var(--steel), var(--steel-lo));
   }
   .hang-head {
@@ -605,7 +605,7 @@
     padding-top: var(--space-1);
   }
   .big {
-    font-size: 2.75rem;
+    font-size: calc(var(--rem) * 2.75);
   }
   .big small,
   .time small {
@@ -617,14 +617,14 @@
     text-transform: uppercase;
   }
   .ing {
-    font-size: 0.9375rem;
+    font-size: var(--ui);
     color: var(--ink-2);
     text-transform: uppercase;
     letter-spacing: 0.02em;
   }
   .hang-title {
     font-size: var(--title-m);
-    font-weight: 700;
+    font-weight: var(--weight-title);
     line-height: 1.2;
     letter-spacing: -0.01em;
   }
@@ -632,7 +632,7 @@
     color: var(--ink-2);
   }
   .host {
-    font-size: 0.8125rem;
+    font-size: var(--small);
     color: var(--ink-3);
     /* A long domain is one unbreakable word; it mustn't widen a narrow card. */
     overflow: hidden;
@@ -646,7 +646,7 @@
     align-items: center;
     gap: var(--space-1);
     margin-left: auto;
-    min-height: 44px;
+    min-height: var(--control);
     padding: 0 var(--space-1);
     border: 0;
     background: none;
@@ -663,7 +663,7 @@
   }
   h1 {
     font-size: var(--title-l);
-    font-weight: 800;
+    font-weight: var(--weight-head);
   }
   .sub {
     color: var(--ink-2);
@@ -675,15 +675,15 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-2);
-    min-height: 40px;
+    min-height: calc(var(--control) * 40 / 44);
     padding: 0 var(--space-2) 0 var(--space-3);
     background: var(--ticket);
-    border: 2px solid var(--field);
-    border-radius: 3px;
+    border: max(var(--line) * 2, 1px) solid var(--field);
+    border-radius: var(--radius);
     align-self: center;
   }
   .using:focus-within {
-    border-color: var(--red);
+    border-color: var(--focus);
   }
   .using > label {
     color: var(--ink-3);
@@ -693,9 +693,9 @@
     align-items: center;
     gap: 2px;
     padding-left: var(--space-2);
-    border: 2px solid var(--ink);
-    border-radius: 3px;
-    font-size: 0.875rem;
+    border: max(var(--line) * 2, 1px) solid var(--ink);
+    border-radius: var(--radius);
+    font-size: var(--text-sm);
     font-weight: 700;
   }
   .chip button {
@@ -726,7 +726,7 @@
   .clear {
     border: 0;
     background: none;
-    font-size: 0.8125rem;
+    font-size: var(--small);
     font-weight: 700;
     color: var(--ink-2);
     padding: var(--space-2);
@@ -749,8 +749,8 @@
     flex-direction: column;
     height: 100%;
     text-decoration: none;
-    border-top: 3px solid var(--ticket);
-    transition: background-color 120ms;
+    border-top: calc(var(--line) * 3) solid var(--ticket);
+    transition: background-color var(--op-duration-fast, 120ms) var(--op-ease, ease);
   }
   .card:hover,
   .card:active {
@@ -764,8 +764,8 @@
      drawn on the list item that holds it. */
   .grid > li:has(> .card:focus-visible),
   .hung > li:has(> .hang:focus-visible) {
-    outline: 2px solid var(--red);
-    outline-offset: 2px;
+    outline: var(--focus-w) solid var(--focus);
+    outline-offset: var(--focus-gap);
   }
   .card:focus-visible,
   .hang:focus-visible {
@@ -783,8 +783,8 @@
     padding: var(--space-2) var(--space-3) var(--space-3);
   }
   .title {
-    font-size: 0.9375rem;
-    font-weight: 700;
+    font-size: var(--ui);
+    font-weight: var(--weight-title);
     line-height: 1.25;
     letter-spacing: -0.005em;
   }
@@ -805,13 +805,13 @@
     padding: var(--space-2) var(--space-3) var(--space-1);
   }
   .time {
-    font-size: 1.625rem;
+    font-size: calc(var(--rem) * 1.625);
   }
   .card.sel .time {
     color: var(--red);
   }
   .notime {
-    font-size: 0.8125rem;
+    font-size: var(--small);
     font-weight: 600;
     color: var(--ink-2);
     line-height: 1.2;
@@ -822,14 +822,14 @@
   }
   .foot .ing {
     margin-left: auto;
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     color: var(--ink-3);
   }
   .match {
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     padding: 2px 4px;
-    border: 1.5px solid var(--ink-3);
-    border-radius: 2px;
+    border: max(var(--line) * 1.5, 1px) solid var(--ink-3);
+    border-radius: calc(var(--radius) * 2 / 3);
     color: var(--ink-2);
   }
   .match.all {
@@ -862,7 +862,7 @@
     overflow-y: auto;
     scrollbar-width: thin;
     background: var(--ticket);
-    border-left: 1px solid var(--perf);
+    border-left: var(--line) solid var(--perf);
   }
 
   @media (max-width: 860px) {
@@ -884,7 +884,7 @@
       flex: none;
       margin: 0;
       padding: 6px 12px;
-      border-radius: 3px;
+      border-radius: var(--radius);
       background: var(--ticket);
       gap: var(--space-2);
     }

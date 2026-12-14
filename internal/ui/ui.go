@@ -61,6 +61,14 @@ func newHandler(dist fs.FS, log *slog.Logger) http.Handler {
 			return
 		}
 		name := strings.TrimPrefix(path.Clean("/"+r.URL.Path), "/")
+		// /.outpost/ belongs to the gateway (outpost-spec.md §3). Reaching
+		// Sous means no gateway answered it, so the page isn't here: the
+		// app shell in its place would read as the sign-in or sign-out
+		// having worked.
+		if name == ".outpost" || strings.HasPrefix(name, ".outpost/") {
+			http.NotFound(w, r)
+			return
+		}
 		// index.html goes through the SPA branch: FileServer would redirect it to /.
 		if name != "" && name != "index.html" {
 			if fi, err := fs.Stat(dist, name); err == nil && !fi.IsDir() {

@@ -19,7 +19,8 @@ go test ./...          # plus the Outpost conformance suite, which builds the bi
 The design: [`spec.md`](../spec.md) for the service, and
 [`outpost-spec.md`](../outpost-spec.md) for the Outpost contract it keeps:
 loopback only, port from `--port` or `OUTPOST_PORT`, health at `GET /up`,
-foreground, clean SIGTERM shutdown, logs to stdout. All state lives in the
+foreground, clean SIGTERM shutdown, logs to stdout (warnings and errors to
+stderr). All state lives in the
 storage directory, so `outpost backup` and `restore` cover everything.
 
 ## The web UI

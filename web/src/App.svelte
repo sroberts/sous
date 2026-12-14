@@ -120,7 +120,8 @@
     padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5);
     background: var(--ink);
     color: var(--ticket);
-    border-top: 4px solid var(--red);
+    border-top: calc(var(--line) * 4) solid var(--red);
+    box-shadow: var(--layer-shadow);
   }
   .signed-out p {
     flex: 1;
@@ -129,12 +130,12 @@
   }
   .signed-out .btn {
     flex: none;
-    background: var(--red);
-    border-color: var(--red);
-    color: var(--ticket);
+    background: var(--primary-on-ink);
+    border-color: var(--primary-on-ink);
+    color: var(--on-primary-on-ink);
   }
   .signed-out .btn:hover {
-    background: var(--red-press);
+    background: var(--primary-on-ink-press);
   }
   .skip {
     position: fixed;

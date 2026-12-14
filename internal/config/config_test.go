@@ -16,6 +16,7 @@ func TestLoad(t *testing.T) {
 		"OUTPOST_AUTH":     "gateway",
 		"OUTPOST_ISSUER":   "https://outpost.example",
 		"OUTPOST_JWKS_URL": "http://127.0.0.1:7000/.well-known/jwks.json",
+		"OUTPOST_SERVICE":  "sous",
 	}
 	with := func(m map[string]string, kv ...string) map[string]string {
 		out := map[string]string{"OUTPOST_PORT": "8095", "OUTPOST_STORAGE_DIR": storage}
@@ -53,10 +54,10 @@ func TestLoad(t *testing.T) {
 			wantErr: "OUTPOST_STORAGE_DIR"},
 		{name: "gateway", env: with(gateway),
 			want: Config{Port: 8095, StorageDir: storage, Auth: "gateway", Issuer: gateway["OUTPOST_ISSUER"],
-				JWKSURL: gateway["OUTPOST_JWKS_URL"], LogLevel: slog.LevelInfo}},
+				JWKSURL: gateway["OUTPOST_JWKS_URL"], Service: "sous", RequireGateway: true, LogLevel: slog.LevelInfo}},
 		{name: "gateway required", env: with(gateway, "SOUS_REQUIRE_GATEWAY", "true"),
 			want: Config{Port: 8095, StorageDir: storage, Auth: "gateway", Issuer: gateway["OUTPOST_ISSUER"],
-				JWKSURL: gateway["OUTPOST_JWKS_URL"], RequireGateway: true, LogLevel: slog.LevelInfo}},
+				JWKSURL: gateway["OUTPOST_JWKS_URL"], Service: "sous", RequireGateway: true, LogLevel: slog.LevelInfo}},
 		{name: "unknown auth", env: with(nil, "OUTPOST_AUTH", "basic"), wantErr: "OUTPOST_AUTH"},
 		{name: "gateway no issuer", env: with(gateway, "OUTPOST_ISSUER", ""), wantErr: "OUTPOST_ISSUER"},
 		{name: "gateway no jwks", env: with(gateway, "OUTPOST_JWKS_URL", ""), wantErr: "OUTPOST_JWKS_URL"},

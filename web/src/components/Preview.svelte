@@ -71,20 +71,20 @@
   }
   h2 {
     font-size: var(--title-l);
-    font-weight: 800;
+    font-weight: var(--weight-head);
     line-height: 1.1;
   }
   .src {
     margin-top: var(--space-1);
     color: var(--ink-3);
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
   }
   .facts {
     margin-top: var(--space-4);
   }
   .ghost {
     height: 76px;
-    border-top: 3px solid var(--ink);
+    border-top: calc(var(--line) * 3) solid var(--ink);
   }
   .missing {
     margin-top: var(--space-3);
@@ -99,7 +99,7 @@
   }
   .acts .primary {
     flex: 1;
-    min-height: 48px;
+    min-height: calc(var(--control) * 48 / 44);
   }
   h3 {
     color: var(--ink-3);
@@ -110,12 +110,12 @@
     grid-template-columns: 5rem 1fr;
     gap: var(--space-3);
     padding: 6px 0;
-    border-top: 1px solid var(--ticket-press);
-    font-size: 0.9375rem;
+    border-top: var(--line) solid var(--ticket-press);
+    font-size: var(--ui);
     line-height: 1.35;
   }
   .amt {
-    font-size: 1.0625rem;
+    font-size: var(--read);
     color: var(--ink-2);
   }
   .have,
@@ -126,6 +126,6 @@
   .more {
     margin-top: var(--space-2);
     color: var(--ink-3);
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
   }
 </style>
