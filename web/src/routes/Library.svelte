@@ -119,6 +119,8 @@
       .map(([c]) => c);
   });
   const isOn = (name) => !!course && courseKey(course) === courseKey(name);
+  // What Enter and Down reach: the matches, less the tag already shown.
+  const others = $derived(matches.filter(([name]) => !isOn(name)));
   // While filtering, the tag being shown stays at the head of the list, apart
   // from the matches, so the first match is always what Enter and Down reach.
   const pinned = $derived(wanted && course ? courses.find(([name]) => isOn(name) && !matches.some(([m]) => m === name)) : null);
@@ -128,6 +130,17 @@
   $effect(() => {
     course;
     untrack(() => (tagFilter = ''));
+  });
+  // Emptying the field brings the tag being shown back into view.
+  let hadFilter = false;
+  $effect(() => {
+    const has = !!wanted;
+    if (hadFilter && !has)
+      tick().then(() => {
+        const a = tagNav?.querySelector('a.on');
+        if (a && !a.closest('.tag-head')) reveal(a, true);
+      });
+    hadFilter = has;
   });
   // In the field: Enter goes to the first match, Down steps into the list.
   // In the list, Up and Down move between tags. Escape, in either, empties
@@ -149,7 +162,7 @@
       filterInput?.focus();
     } else if (inField && e.key === 'Enter' && wanted) {
       e.preventDefault();
-      matches.length ? go(tagHref(matches[0][0])) : searchRecipes();
+      others.length ? go(tagHref(others[0][0])) : searchRecipes();
     } else if (e.key === 'ArrowDown' && (inField || at >= 0)) {
       e.preventDefault();
       focus(inField ? (wanted ? first : stops[1]) : stops[Math.min(at + 1, stops.length - 1)]);
@@ -439,16 +452,16 @@
           <span class="visually-hidden">Filter tags</span>
           <input type="text" bind:this={filterInput} bind:value={tagFilter} placeholder="Filter {courses.length} tags" autocomplete="off" spellcheck="false" />
         </label>
-        <span class="visually-hidden" role="status">{wanted ? `${matches.length} ${matches.length === 1 ? 'tag' : 'tags'}` : ''}</span>
+        <span class="visually-hidden" role="status">{wanted ? `${others.length} ${course ? 'other ' : ''}${others.length === 1 ? 'tag' : 'tags'}` : ''}</span>
       {/if}
     </div>
     {#each listed as [name, n] (name)}
       {@const on = isOn(name)}
-      <a href={tagHref(name)} use:link class:on aria-current={on ? 'true' : undefined} data-match={wanted && name !== pinned?.[0] ? '' : undefined}>
+      <a href={tagHref(name)} use:link class:on aria-current={on ? 'true' : undefined} data-match={wanted && !on ? '' : undefined}>
         <span>{name}</span><span class="fig n">{count(n)}<span class="visually-hidden"> {n === 1 ? 'recipe' : 'recipes'}</span></span>
       </a>
     {/each}
-    {#if wanted && !matches.some(([m]) => !isOn(m))}
+    {#if wanted && !others.length}
       <div class="no-tags">
         <p>No {course ? 'other ' : ''}tag has “{wanted}”.</p>
         <button type="button" class="link-btn" onclick={searchRecipes}>Search {course ? 'all ' : ''}recipes for “{wanted}”</button>
