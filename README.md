@@ -17,7 +17,7 @@ it keeps lives in one folder you can back up.
   sheet. Sous reads the recipe the page publishes and opens it for you to
   check before anything is saved. Sites that block it fall back to pasting
   the text. A "Save to Sous" Siri Shortcut saves a link without opening Sous.
-- **Find what to cook.** Browse by course, search by title, tag or
+- **Find what to cook.** Browse by tag, search by title, tag or
   ingredient, or find recipes that use what you have.
 - **Scale a recipe.** Set how many it serves (or ×½ to ×4 when it doesn't
   say), and the ingredients follow, rounded to amounts you can measure:
