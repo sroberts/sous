@@ -39,6 +39,10 @@ include breaking changes, and they're called out here.
   JSON object per line, so Outpost's logs mark trouble by its stream too.
 - Paths under `/.outpost/` that reach Sous answer 404 rather than the app.
 
+### Fixed
+- Leaving cook mode puts the recipe name back in the tab title, even if
+  the cook page finishes loading after you leave.
+
 ### Security
 - Behind the Outpost gateway, Sous now checks that an identity token was
   minted for Sous (its `svc` is `OUTPOST_SERVICE`, which Outpost sets),

@@ -58,7 +58,6 @@
       (r) => {
         recipe = r;
         error = null;
-        document.title = `${r.title} · Sous`;
       },
       (err) => (error = err),
     );
@@ -738,6 +737,10 @@
     show(to, true);
   }
 </script>
+
+<svelte:head>
+  <title>{recipe?.title ?? 'Recipe'} · Sous</title>
+</svelte:head>
 
 <svelte:window onkeydown={onkey} />
 

@@ -75,7 +75,6 @@
     (r) => {
       recipe = r;
       step = Math.min(step, r.steps.length);
-      document.title = `Cooking ${r.title} · Sous`;
     },
     (err) => (error = err),
   );
@@ -240,6 +239,10 @@
     return out;
   });
 </script>
+
+<svelte:head>
+  <title>{recipe ? `Cooking ${recipe.title}` : 'Cook mode'} · Sous</title>
+</svelte:head>
 
 <svelte:window onkeydown={onkey} />
 
