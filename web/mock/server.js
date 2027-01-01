@@ -8,15 +8,16 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parseIngredientLines, parseStepLines, parseIngredient, toLines } from './parse.js';
 import { splitText } from './importText.js';
 
-const LOCAL = new URL('../mock-local/', import.meta.url).pathname;
-const FIXTURES = new URL('./fixtures.json', import.meta.url).pathname;
-const SAMPLES = new URL('../../internal/samples/data/', import.meta.url).pathname;
+const LOCAL = fileURLToPath(new URL('../mock-local/', import.meta.url));
+const FIXTURES = new URL('./fixtures.json', import.meta.url);
+const SAMPLES = fileURLToPath(new URL('../../internal/samples/data/', import.meta.url));
 // Canned import results, keyed by normalizeSource(url). An entry is either
 // { preview } or { error, page, delay? }.
-const IMPORTS = new URL('./imports.json', import.meta.url).pathname;
+const IMPORTS = new URL('./imports.json', import.meta.url);
 
 function load() {
   const local = join(LOCAL, 'recipes.json');
