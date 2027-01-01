@@ -11,7 +11,7 @@
 import { readFileSync } from 'node:fs';
 import { parseIngredientLines, parseStepLines, parseIngredient } from '../../web/mock/parse.js';
 
-const here = (p) => new URL(p, import.meta.url).pathname;
+const here = (p) => new URL(p, import.meta.url);
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
 
 // These two mirror web/mock/server.js.
